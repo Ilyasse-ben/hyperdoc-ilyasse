@@ -368,7 +368,7 @@
   const VIDEOS = [
     {
       src: "videos/cv-video.mp4",
-      poster: "videos/cv-video-poster.jpg",
+      cover: "intro",
       title: { fr: "CV vidéo — 1 minute", en: "Video resume — 1 minute" },
       points: {
         fr: ["Salutation et présentation rapide", "Le poste recherché : un PFE en ingénierie logicielle", "Un exemple d'expérience : SYPEX, rapprochement bancaire", "3 compétences techniques et 3 savoir-être", "Une phrase de clôture forte"],
@@ -377,7 +377,7 @@
     },
     {
       src: "videos/pitch-mcp.mp4",
-      poster: "videos/pitch-mcp-poster.jpg",
+      cover: "slide",
       title: { fr: "Pitch — MCP : connecter les agents IA au monde réel (en anglais)", en: "Pitch — MCP: Connecting AI Agents to the Real World" },
       points: {
         fr: ["Le problème : une IA intelligente… mais déconnectée des bases de données, applications et fichiers", "La solution : MCP, le Model Context Protocol", "La valeur : pourquoi MCP compte", "Un exemple : un assistant IA en entreprise", "Les risques : plus de pouvoir demande plus de contrôle", "Conclusion : MCP connecte l'IA au monde réel, pour des tâches utiles et pas seulement des réponses"],
@@ -386,6 +386,7 @@
     },
     {
       src: "videos/hyperdoc-tour.mp4",
+      cover: "demo",
       poster: "videos/hyperdoc-tour-poster.jpg",
       title: { fr: "Visite de l'hyperdoc (en anglais)", en: "Hyperdoc tour" },
       points: {
@@ -394,6 +395,64 @@
       },
     },
   ];
+
+  /* Couvertures : une « interface » propre à chaque vidéo, affichée avant la lecture */
+  const PLAY_ICON = '<span class="cover-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
+  const MCP_NODES = [
+    [100, 30, '<ellipse cx="6" cy="2.6" rx="4.6" ry="1.8"/><path d="M1.4 2.6v6.8c0 1 2 1.8 4.6 1.8s4.6-.8 4.6-1.8V2.6M1.4 6c0 1 2 1.8 4.6 1.8s4.6-.8 4.6-1.8"/>'],
+    [166.6, 78.4, '<circle cx="6" cy="6" r="5"/><ellipse cx="6" cy="6" rx="2.2" ry="5"/><path d="M1 6h10"/>'],
+    [141.1, 156.6, '<path d="M2 2h8a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5.5L2.5 11.5V9H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/>'],
+    [58.9, 156.6, '<path d="M4.2 3 1 6l3.2 3M7.8 3 11 6 7.8 9"/>'],
+    [33.4, 78.4, '<path d="M3.4 10h5.8a2.6 2.6 0 0 0 .2-5.2A3.6 3.6 0 0 0 2.6 5.9 2.1 2.1 0 0 0 3.4 10z"/>'],
+  ];
+
+  function coverHTML(v, lang) {
+    const fr = lang === "fr";
+    if (v.cover === "intro") {
+      const chips = fr ? ["PFE · ingénierie logicielle", "Stage SYPEX", "Compétences & savoir-être"]
+                       : ["Final-year internship", "SYPEX internship", "Hard & soft skills"];
+      return `<span class="cv-intro">
+        <span class="cv-photo"><img src="images/photo.jpg" alt="">${PLAY_ICON}</span>
+        <span class="cv-text">
+          <span class="cv-cmd">$ ./cv-video --play</span>
+          <span class="cv-hello">${fr ? "Bonjour, je suis" : "Hi, I'm"}</span>
+          <span class="cv-name">Ilyasse <em>BEN TALEB</em></span>
+          <span class="cv-lead">${fr ? "Dans cette vidéo, je me présente en une minute." : "In this video, I introduce myself in one minute."}</span>
+          <span class="cv-chips">${chips.map((c) => `<span>${c}</span>`).join("")}</span>
+        </span>
+      </span><span class="cover-badge">${fr ? "CV vidéo" : "Video resume"} · 1:00</span>`;
+    }
+    if (v.cover === "slide") {
+      const nodes = MCP_NODES.map(([x, y, icon]) =>
+        `<line x1="100" y1="100" x2="${x}" y2="${y}"/><circle class="n" cx="${x}" cy="${y}" r="14"/><g class="i" transform="translate(${x - 6} ${y - 6})">${icon}</g>`).join("");
+      return `<span class="mcp-slide">
+        <span class="mcp-top"><span><b>MCP</b> — Connecting AI Agents to the Real World</span><span class="mcp-tag">INTRO</span></span>
+        <span class="mcp-card">
+          <span class="mcp-left">
+            <span class="mcp-kicker">MODEL CONTEXT PROTOCOL</span>
+            <span class="mcp-title">MCP</span>
+            <span class="mcp-sub">Connecting AI Agents<br>to the Real World</span>
+            <span class="mcp-rule"></span>
+            <span class="mcp-by">Ilyasse BEN TALEB</span>
+          </span>
+          <svg class="mcp-orbit" viewBox="0 0 200 200" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="70"/>${nodes}
+            <circle class="glow" cx="100" cy="100" r="34"/><circle class="ai" cx="100" cy="100" r="24"/><text x="100" y="106">AI</text></svg>
+        </span>
+        <span class="mcp-progress"><span></span></span>
+      </span>${PLAY_ICON}<span class="cover-badge">Pitch · ${fr ? "en anglais" : "English"} · 2:16</span>`;
+    }
+    if (v.cover === "demo") {
+      const steps = fr ? ["Terminal", "Architecture", "GitHub", "Assistant IA"] : ["Terminal", "Architecture", "GitHub", "AI assistant"];
+      return `<img class="demo-bg" src="${v.poster}" alt=""><span class="demo-shade"></span>${PLAY_ICON}
+        <span class="demo-ui">
+          <span class="demo-badge"><i></i>${fr ? "DÉMO" : "DEMO"}</span>
+          <span class="demo-title">${fr ? "Démo de l'hyperdoc" : "Hyperdoc demo"}</span>
+          <span class="demo-sub">${fr ? "Une visite guidée de chaque section, en action." : "A guided tour of every section, in action."}</span>
+          <span class="demo-steps">${steps.map((c) => `<span>${c}</span>`).join("")}</span>
+        </span><span class="cover-badge">2:35</span>`;
+    }
+    return "";
+  }
 
   function youtubeId(url) {
     const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
@@ -423,9 +482,17 @@
       } else if (v.src) {
         const video = document.createElement("video");
         video.src = v.src; video.controls = true; video.preload = "metadata"; video.playsInline = true;
-        if (v.poster) video.poster = v.poster;
         video.setAttribute("aria-label", v.title[lang]);
         frame.appendChild(video);
+        if (v.cover) {
+          const cover = document.createElement("button");
+          cover.type = "button";
+          cover.className = `video-cover cover-${v.cover}`;
+          cover.setAttribute("aria-label", (lang === "fr" ? "Lire la vidéo : " : "Play video: ") + v.title[lang]);
+          cover.innerHTML = coverHTML(v, lang);
+          cover.addEventListener("click", () => { cover.remove(); video.focus(); video.play().catch(() => {}); });
+          frame.appendChild(cover);
+        } else if (v.poster) video.poster = v.poster;
       } else {
         frame.innerHTML = `<div class="video-placeholder"><div><div class="play">▶</div>${
           lang === "fr" ? "Vidéo bientôt disponible" : "Video coming soon"}<br><small>${v.title[lang]}</small></div></div>`;
