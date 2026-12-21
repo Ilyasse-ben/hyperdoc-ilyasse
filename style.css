@@ -233,6 +233,32 @@ h3 { font-size: 1.15rem; }
 .pill { display: inline-block; font-family: var(--mono); font-size: .7rem; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; background: rgba(34,197,94,.15); color: var(--accent); }
 .pill.done { background: rgba(255,255,255,.06); color: var(--muted); }
 
+/* ---------- Parcours (défilement horizontal) ---------- */
+.journey { max-width: none; padding-left: 0; padding-right: 0; }
+.journey > .section-head, .journey > .lead { max-width: var(--max); margin-left: auto; margin-right: auto; padding: 0 clamp(16px, 4vw, 32px); }
+.journey-wrap { height: 320vh; position: relative; }
+.journey-sticky { position: sticky; top: 70px; height: calc(100vh - 90px); overflow: hidden; display: flex; flex-direction: column; justify-content: center; perspective: 1400px; }
+.journey-line { display: none; }
+.jstep::before { content: ""; position: absolute; top: 44px; left: -19px; right: -19px; height: 2px; background: rgba(156,163,175,.18); transition: background .4s; }
+.jstep.passed::before { background: var(--accent); box-shadow: 0 0 10px rgba(34,197,94,.6); }
+.jstep.active::before { background: linear-gradient(90deg, var(--accent) 50%, rgba(156,163,175,.18) 50%); }
+.journey-line i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #16a34a, var(--accent)); box-shadow: 0 0 12px var(--accent); }
+.journey-track { list-style: none; display: flex; gap: 36px; padding: 0 calc(50vw - 150px); will-change: transform; transform-style: preserve-3d; }
+.jstep { flex: 0 0 300px; position: relative; transition: opacity .3s; transform-style: preserve-3d; }
+.jyear { display: block; text-align: center; font-family: var(--mono); color: var(--muted); font-size: .85rem; margin-bottom: 44px; position: relative; }
+.jyear::after { content: ""; position: absolute; left: 50%; bottom: -30px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #111827; border: 2px solid rgba(156,163,175,.4); transition: all .3s; }
+.jstep.active .jyear { color: var(--accent); }
+.jstep.passed .jyear::after, .jstep.active .jyear::after { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 14px var(--accent); }
+.jcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; min-height: 170px; transition: border-color .3s, box-shadow .3s; }
+.jstep.active .jcard { border-color: var(--accent); box-shadow: 0 25px 60px -25px rgba(34,197,94,.5); }
+.jico { font-size: 1.7rem; display: block; margin-bottom: 8px; }
+.jcard p { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+.jstep.it .jcard { border-top: 3px solid var(--accent); }
+.jstep.edu .jcard { border-top: 3px solid #3b82f6; }
+.jstep.other .jcard { border-top: 3px solid var(--warm); }
+.jstep.next .jcard { border: 1px dashed var(--accent); background: rgba(34,197,94,.06); }
+.journey-count { text-align: center; margin-top: 30px; }
+
 /* ---------- Architecture ---------- */
 .arch-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .arch-controls .btn { padding: 8px 14px; font-size: .85rem; }
@@ -421,6 +447,20 @@ footer { text-align: center; padding: 40px 16px 60px; color: var(--muted); font-
     background: rgba(15, 15, 15, .97); padding: 10px 16px; border-bottom: 1px solid var(--line);
   }
   .nav ul.open { display: flex; }
+}
+
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .journey-wrap { height: auto; }
+  .journey-sticky { position: static; height: auto; overflow: visible; perspective: none; padding: 0 16px; }
+  .journey-line { display: block; position: absolute; left: 23px; top: 0; bottom: 0; width: 2px; background: rgba(156,163,175,.15); }
+  .journey-sticky { position: relative; }
+  .jstep::before { display: none; }
+  .journey-line i { width: 100% !important; height: 100%; }
+  .journey-track { flex-direction: column; gap: 18px; padding: 0 0 0 40px; transform: none !important; }
+  .jstep { flex: none; transform: none !important; opacity: 1 !important; }
+  .jyear { text-align: left; margin-bottom: 8px; }
+  .jyear::after { left: -24px; bottom: auto; top: 3px; margin-left: 0; background: var(--accent); border-color: var(--accent); }
+  .journey-count { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

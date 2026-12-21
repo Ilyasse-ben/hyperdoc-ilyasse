@@ -769,12 +769,59 @@ PROFIL :${PROFILE}`;
     select(selected);
   }
 
+  /* =======================================================
+     10. Parcours : défilement horizontal piloté par le scroll
+     ======================================================= */
+  function initJourney() {
+    const wrap = document.getElementById("journey-wrap");
+    const track = document.getElementById("journey-track");
+    const fill = document.getElementById("journey-fill");
+    const count = document.getElementById("journey-count");
+    if (!wrap || !track) return;
+    const steps = [...track.children];
+    const mq = window.matchMedia("(max-width: 900px), (prefers-reduced-motion: reduce)");
+
+    function update() {
+      if (mq.matches) {
+        steps.forEach((s) => { s.style.transform = ""; s.style.opacity = ""; s.classList.add("passed"); });
+        track.style.transform = "";
+        return;
+      }
+      const r = wrap.getBoundingClientRect();
+      const total = wrap.offsetHeight - window.innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
+      const maxShift = track.scrollWidth - window.innerWidth;
+      track.style.transform = `translateX(${-p * maxShift}px)`;
+      fill.style.width = (p * 100) + "%";
+
+      const center = window.innerWidth / 2;
+      let active = 0, best = Infinity;
+      steps.forEach((s, i) => {
+        const b = s.getBoundingClientRect();
+        const d = (b.left + b.width / 2 - center) / window.innerWidth;   // -0.5 … 0.5
+        const ad = Math.abs(d);
+        if (ad < best) { best = ad; active = i; }
+        s.style.transform = `rotateY(${Math.max(-35, Math.min(35, -d * 60))}deg) translateZ(${-ad * 260}px) scale(${1 - Math.min(ad, 0.6) * 0.25})`;
+        s.style.opacity = String(Math.max(0.25, 1 - ad * 1.2));
+      });
+      steps.forEach((s, i) => { s.classList.toggle("active", i === active); s.classList.toggle("passed", i < active); });
+      if (count) count.textContent = `${String(active + 1).padStart(2, "0")} / ${String(steps.length).padStart(2, "0")}`;
+    }
+
+    let ticking = false;
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initLang();
     initBoot();
     initVideos();
     initChat();
     initArchitecture();
+    initJourney();
     initTechSphere();
     initTilt();
     initTyped();
