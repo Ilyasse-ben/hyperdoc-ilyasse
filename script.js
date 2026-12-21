@@ -385,11 +385,13 @@
       },
     },
     {
-      src: "",
-      title: { fr: "Visite de l'hyperdoc — 1 minute", en: "Hyperdoc tour — 1 minute" },
+      src: "videos/hyperdoc-tour.mp4",
+      poster: "videos/hyperdoc-tour-poster.jpg",
+      vertical: true,
+      title: { fr: "Visite de l'hyperdoc (en anglais)", en: "Hyperdoc tour" },
       points: {
-        fr: ["Comment l'hyperdoc est organisé", "Les sections clés : expériences, projets, certifications", "Le chatbot et la version anglaise"],
-        en: ["How the hyperdoc is organised", "Key sections: experience, projects, certifications", "The chatbot and the English version"],
+        fr: ["Accueil et présentation", "Le terminal interactif", "Compétences et parcours", "Expériences et projets", "Comment je conçois une application : l'architecture microservices", "L'activité GitHub en direct", "Les vidéos et le CV à télécharger", "L'assistant IA qui répond aux visiteurs"],
+        en: ["Welcome and introduction", "The interactive terminal", "Skills and journey", "Experience and projects", "How I design an app: the microservices architecture", "Live GitHub activity", "Videos and the downloadable resume", "The AI assistant that answers visitors"],
       },
     },
   ];
@@ -411,6 +413,7 @@
       const v = VIDEOS[index];
       tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === index)));
       frame.innerHTML = "";
+      frame.classList.toggle("vertical", !!v.vertical);
       const yt = v.src && youtubeId(v.src);
       if (yt) {
         const iframe = document.createElement("iframe");
