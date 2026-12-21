@@ -80,6 +80,7 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
       <ul id="nav-links">
         <li><a href="#about"><span class="fr">À propos</span><span class="en">About</span></a></li>
+        <li><a href="#terminal">Terminal</a></li>
         <li><a href="#skills"><span class="fr">Compétences</span><span class="en">Skills</span></a></li>
         <li><a href="#journey"><span class="fr">Parcours</span><span class="en">Journey</span></a></li>
         <li><a href="#experience"><span class="fr">Expériences</span><span class="en">Experience</span></a></li>
@@ -110,7 +111,7 @@
           </p>
           <div class="cta">
             <a class="btn primary" href="#projects"><span class="fr">Voir mes projets</span><span class="en">See my projects</span></a>
-            <a class="btn" href="#videos">▶ <span class="fr">Mes vidéos</span><span class="en">My videos</span></a>
+            <a class="btn" href="#terminal">&gt;_ <span class="fr">Ouvrir le terminal</span><span class="en">Open the terminal</span></a>
             <a class="btn" href="#contact"><span class="fr">Me contacter</span><span class="en">Contact me</span></a>
           </div>
           <ul class="facts">
@@ -131,9 +132,24 @@
       </div>
     </section>
 
+    <!-- ================= TERMINAL INTERACTIF ================= -->
+    <section id="terminal" class="reveal">
+      <div class="section-head"><span class="section-num">01</span><h2><span class="fr">Terminal</span><span class="en">Terminal</span></h2></div>
+      <p class="lead"><span class="fr">Explorez mon profil comme un développeur : tapez une commande (essayez <code>help</code>, <code>projects</code> ou <code>sudo hire-me</code>).</span><span class="en">Explore my profile like a developer: type a command (try <code>help</code>, <code>projects</code> or <code>sudo hire-me</code>).</span></p>
+      <div class="term" id="term">
+        <div class="boot-bar"><i></i><i></i><i></i><span>ilyasse@enset: ~</span><button class="term-replay" id="term-replay" type="button">↻ <span class="fr">Rejouer l'intro</span><span class="en">Replay intro</span></button></div>
+        <div class="term-body" id="term-body" aria-live="polite"></div>
+        <form class="term-input" id="term-form" autocomplete="off">
+          <label for="term-cmd" class="p">ilyasse@enset:~$</label>
+          <input id="term-cmd" spellcheck="false" autocapitalize="off" maxlength="80" aria-label="Commande">
+        </form>
+        <div class="term-chips" id="term-chips"></div>
+      </div>
+    </section>
+
     <!-- ================= COMPÉTENCES ================= -->
     <section id="skills" class="reveal">
-      <div class="section-head"><span class="section-num">01</span><h2><span class="fr">Compétences</span><span class="en">Skills</span></h2></div>
+      <div class="section-head"><span class="section-num">02</span><h2><span class="fr">Compétences</span><span class="en">Skills</span></h2></div>
       <div class="skill-grid">
         <article class="card skill-card">
           <h3><span class="sk-ico">⚙️</span>Backend</h3>
@@ -224,7 +240,7 @@
 
     <!-- ================= FORMATION ================= -->
     <section id="education" class="reveal">
-      <div class="section-head"><span class="section-num">02</span><h2><span class="fr">Formation</span><span class="en">Education</span></h2></div>
+      <div class="section-head"><span class="section-num">03</span><h2><span class="fr">Formation</span><span class="en">Education</span></h2></div>
       <ol class="edu-path">
         <li class="edu-step current">
           <div class="edu-year">2024 – 2027</div>
@@ -266,7 +282,7 @@
 
     <!-- ================= PARCOURS ================= -->
     <section id="journey" class="journey">
-      <div class="section-head"><span class="section-num">03</span><h2><span class="fr">Mon parcours</span><span class="en">My journey</span></h2></div>
+      <div class="section-head"><span class="section-num">04</span><h2><span class="fr">Mon parcours</span><span class="en">My journey</span></h2></div>
       <p class="lead"><span class="fr">De Kelaat M'Gouna à l'ENSET : faites défiler pour avancer sur la route.</span><span class="en">From Kelaat M'Gouna to ENSET: scroll to move along the road.</span></p>
       <div class="journey-wrap" id="journey-wrap">
         <div class="journey-sticky">
@@ -288,7 +304,7 @@
 
     <!-- ================= EXPÉRIENCES ================= -->
     <section id="experience" class="reveal">
-      <div class="section-head"><span class="section-num">04</span><h2><span class="fr">Expériences</span><span class="en">Experience</span></h2></div>
+      <div class="section-head"><span class="section-num">05</span><h2><span class="fr">Expériences</span><span class="en">Experience</span></h2></div>
       <div class="tabs" role="tablist" aria-label="Type d'expérience">
         <button role="tab" id="tab-it" aria-controls="panel-it" aria-selected="true"><span class="fr">💻 Informatique</span><span class="en">💻 Software</span></button>
         <button role="tab" id="tab-other" aria-controls="panel-other" aria-selected="false" tabindex="-1"><span class="fr">🌍 Autres expériences</span><span class="en">🌍 Other experience</span></button>
@@ -376,7 +392,7 @@
 
     <!-- ================= PROJETS ================= -->
     <section id="projects" class="reveal">
-      <div class="section-head"><span class="section-num">05</span><h2><span class="fr">Projets sélectionnés</span><span class="en">Selected projects</span></h2></div>
+      <div class="section-head"><span class="section-num">06</span><h2><span class="fr">Projets sélectionnés</span><span class="en">Selected projects</span></h2></div>
       <div class="grid grid-3">
         <article class="card project" data-tilt>
           <div class="p-icon">🎓</div>
@@ -430,7 +446,7 @@
 
     <!-- ================= ARCHITECTURE ================= -->
     <section id="architecture" class="reveal">
-      <div class="section-head"><span class="section-num">06</span><h2><span class="fr">Comment je conçois une application</span><span class="en">How I design an application</span></h2></div>
+      <div class="section-head"><span class="section-num">07</span><h2><span class="fr">Comment je conçois une application</span><span class="en">How I design an application</span></h2></div>
       <p class="lead"><span class="fr">L'architecture microservices que j'utilise dans mes projets (banque digitale, e-commerce, Fraudly) : passerelle API, sécurité Keycloak, services Spring Boot, CQRS avec Axon et un assistant IA basé sur RAG. Lancez un scénario ou cliquez sur un bloc.</span><span class="en">The microservices architecture I use in my projects (digital bank, e-commerce, Fraudly): API gateway, Keycloak security, Spring Boot services, CQRS with Axon and a RAG-based AI assistant. Run a scenario or click a block.</span></p>
       <div class="arch-controls" role="group" aria-label="Scénarios">
         <button class="btn" data-flow="login">🔐 <span class="fr">Connexion</span><span class="en">Login</span></button>
@@ -447,7 +463,7 @@
 
     <!-- ================= ACTIVITÉ GITHUB ================= -->
     <section id="github" class="reveal">
-      <div class="section-head"><span class="section-num">07</span><h2><span class="fr">Activité GitHub</span><span class="en">GitHub activity</span></h2></div>
+      <div class="section-head"><span class="section-num">08</span><h2><span class="fr">Activité GitHub</span><span class="en">GitHub activity</span></h2></div>
       <p class="lead"><span class="fr">Données réelles, chargées en direct depuis mon profil</span><span class="en">Real data, loaded live from my profile</span> <a href="https://github.com/Ilyasse-ben" target="_blank" rel="noopener">github.com/Ilyasse-ben ↗</a></p>
       <div class="gh-stats">
         <div class="card gh-stat"><strong data-count id="gh-contrib">—</strong><span class="fr">contributions sur 12 mois</span><span class="en">contributions in 12 months</span></div>
@@ -467,7 +483,7 @@
 
     <!-- ================= VIDÉOS ================= -->
     <section id="videos" class="reveal">
-      <div class="section-head"><span class="section-num">08</span><h2>▶ <span class="fr">Vidéos</span><span class="en">Videos</span></h2></div>
+      <div class="section-head"><span class="section-num">09</span><h2>▶ <span class="fr">Vidéos</span><span class="en">Videos</span></h2></div>
       <p class="lead"><span class="fr">Trois vidéos courtes : qui je suis, une idée que je défends, et une visite guidée de cet hyperdoc.</span><span class="en">Three short videos: who I am, an idea I stand for, and a guided tour of this hyperdoc.</span></p>
       <div class="video-tabs" role="tablist" aria-label="Vidéos">
         <button role="tab" data-video="0" aria-selected="true"><span class="fr">CV vidéo</span><span class="en">Video resume</span><small>01 · 1 min</small></button>
@@ -487,7 +503,7 @@
 
     <!-- ================= CERTIFICATIONS ================= -->
     <section id="certifications" class="reveal">
-      <div class="section-head"><span class="section-num">09</span><h2>Certifications</h2></div>
+      <div class="section-head"><span class="section-num">10</span><h2>Certifications</h2></div>
       <div class="grid grid-3">
         <div class="card cert" data-tilt><div class="c-logo">AWS</div><div><h3>AWS Academy Graduate — Cloud Foundations</h3><span class="meta">Amazon Web Services · 2026</span></div></div>
         <div class="card cert" data-tilt><div class="c-logo cisco">CSC</div><div><h3>Linux Essentials</h3><span class="meta">Cisco Networking Academy · 2025</span></div></div>
@@ -498,7 +514,7 @@
 
     <!-- ================= ASSOCIATIF ================= -->
     <section id="associative" class="reveal">
-      <div class="section-head"><span class="section-num">10</span><h2><span class="fr">Vie associative</span><span class="en">Community &amp; clubs</span></h2></div>
+      <div class="section-head"><span class="section-num">11</span><h2><span class="fr">Vie associative</span><span class="en">Community &amp; clubs</span></h2></div>
       <div class="grid grid-2">
         <article class="card" data-tilt>
           <div class="job-head"><div><h3>Project Manager</h3><span class="job-company">Club N7Geeks</span> · ENSET Mohammedia</div><span class="meta">2024 – <span class="fr">aujourd'hui</span><span class="en">today</span></span></div>
@@ -519,7 +535,7 @@
 
     <!-- ================= TEMPS LIBRE ================= -->
     <section id="freetime" class="reveal">
-      <div class="section-head"><span class="section-num">11</span><h2><span class="fr">Mon temps libre</span><span class="en">My free time</span></h2></div>
+      <div class="section-head"><span class="section-num">12</span><h2><span class="fr">Mon temps libre</span><span class="en">My free time</span></h2></div>
       <div class="grid grid-3">
         <article class="card hobby" data-tilt><div class="h-icon">🎬</div><h3><span class="fr">Montage vidéo</span><span class="en">Video editing</span></h3>
           <p><span class="fr">Montage sur Kdenlive et création de reels/shorts animés par le code (Remotion) : sous-titres, motion design, cartes animées.</span><span class="en">Editing with Kdenlive and code-driven reels/shorts (Remotion): subtitles, motion design, animated cards.</span></p></article>
@@ -538,7 +554,7 @@
 
     <!-- ================= CONTACT ================= -->
     <section id="contact" class="reveal">
-      <div class="section-head"><span class="section-num">12</span><h2>Contact</h2></div>
+      <div class="section-head"><span class="section-num">13</span><h2>Contact</h2></div>
       <div class="card contact-card">
         <h3><span class="fr">Vous cherchez un stagiaire PFE motivé ?</span><span class="en">Looking for a motivated final-year intern?</span></h3>
         <p><span class="fr">Donnez-moi un problème concret : je le transforme en application fiable, avec l'IA quand elle apporte vraiment quelque chose. Parlons-en.</span><span class="en">Give me a real problem: I'll turn it into a reliable application, with AI where it truly adds value. Let's talk.</span></p>

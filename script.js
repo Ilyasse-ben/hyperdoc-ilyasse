@@ -7,33 +7,16 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* =======================================================
-     0. Intro terminal (une fois par session)
+     0. Intro terminal (automatique une fois par session,
+        rejouable avec le bouton ou la commande "intro")
      ======================================================= */
+  let playIntro = () => {};
+
   function initBoot() {
     const boot = document.getElementById("boot");
     const out = document.getElementById("boot-text");
     if (!boot || !out) return;
-    let seen = false;
-    try { seen = sessionStorage.getItem("boot-seen") === "1"; } catch (e) { /* ignore */ }
-    if (seen || reduceMotion || new URLSearchParams(location.search).has("nointro")) return;
-
-    const fr = currentLang() === "fr";
-    // [type, texte] : "cmd" est tapé lettre par lettre, "out" s'affiche d'un coup
-    const script = [
-      ["cmd", "whoami"],
-      ["out", '<span class="k">Ilyasse BEN TALEB</span> — ' + (fr ? "élève ingénieur GLSID @ ENSET Mohammedia" : "GLSID engineering student @ ENSET Mohammedia")],
-      ["cmd", "cat stack.json"],
-      ["out", '{ <span class="k">"backend"</span>: [<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>], <span class="k">"front"</span>: [<span class="s">"Angular"</span>, <span class="s">"React"</span>],\n  <span class="k">"ai"</span>: [<span class="s">"RAG"</span>, <span class="s">"LLM"</span>, <span class="s">"agents"</span>], <span class="k">"ops"</span>: [<span class="s">"Docker"</span>, <span class="s">"AWS"</span>] }'],
-      ["cmd", "ls ~/github | wc -l"],
-      ["out", fr ? "45+ dépôts publics sur github.com/Ilyasse-ben" : "45+ public repositories on github.com/Ilyasse-ben"],
-      ["cmd", "./start-hyperdoc.sh --lang=" + (fr ? "fr" : "en")],
-      ["out", '<span class="ok">✔</span> ' + (fr ? "Hyperdoc prêt. Bienvenue !" : "Hyperdoc ready. Welcome!")],
-    ];
-
-    boot.hidden = false;
-    document.body.style.overflow = "hidden";
-    let html = "", step = 0, char = 0, timer, finished = false;
-    const prompt = '<span class="p">$</span> ';
+    let timer, finished = true;
 
     function finish() {
       if (finished) return;
@@ -45,28 +28,54 @@
       setTimeout(() => { boot.hidden = true; }, 650);
     }
 
-    function tick() {
-      if (step >= script.length) { timer = setTimeout(finish, 700); return; }
-      const [type, text] = script[step];
-      if (type === "cmd") {
-        char++;
-        out.innerHTML = html + prompt + text.slice(0, char) + '<span class="cur">&nbsp;</span>';
-        if (char >= text.length) { html += prompt + text + "\n"; step++; char = 0; timer = setTimeout(tick, 180); }
-        else timer = setTimeout(tick, 32 + Math.random() * 30);
-      } else {
-        html += text + "\n";
-        out.innerHTML = html;
-        step++;
-        timer = setTimeout(tick, 260);
-      }
+    function play() {
+      if (!finished) return;
+      finished = false;
+      const fr = currentLang() === "fr";
+      // [type, texte] : "cmd" est tapé lettre par lettre, "out" s'affiche d'un coup
+      const script = [
+        ["cmd", "whoami"],
+        ["out", '<span class="k">Ilyasse BEN TALEB</span> — ' + (fr ? "élève ingénieur GLSID @ ENSET Mohammedia" : "GLSID engineering student @ ENSET Mohammedia")],
+        ["cmd", "cat stack.json"],
+        ["out", '{ <span class="k">"backend"</span>: [<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>], <span class="k">"front"</span>: [<span class="s">"Angular"</span>, <span class="s">"React"</span>],\n  <span class="k">"ai"</span>: [<span class="s">"RAG"</span>, <span class="s">"LLM"</span>, <span class="s">"agents"</span>], <span class="k">"ops"</span>: [<span class="s">"Docker"</span>, <span class="s">"AWS"</span>] }'],
+        ["cmd", "ls ~/github | wc -l"],
+        ["out", fr ? "45+ dépôts publics sur github.com/Ilyasse-ben" : "45+ public repositories on github.com/Ilyasse-ben"],
+        ["cmd", "./start-hyperdoc.sh --lang=" + (fr ? "fr" : "en")],
+        ["out", '<span class="ok">✔</span> ' + (fr ? "Hyperdoc prêt. Bienvenue !" : "Hyperdoc ready. Welcome!")],
+      ];
+      boot.classList.remove("done");
+      boot.hidden = false;
+      document.body.style.overflow = "hidden";
+      let html = "", step = 0, char = 0;
+      const prompt = '<span class="p">$</span> ';
+      const speed = reduceMotion ? 0 : 1;
+      (function tick() {
+        if (step >= script.length) { timer = setTimeout(finish, 900); return; }
+        const [type, text] = script[step];
+        if (type === "cmd") {
+          char = speed ? char + 1 : text.length;
+          out.innerHTML = html + prompt + text.slice(0, char) + '<span class="cur">&nbsp;</span>';
+          if (char >= text.length) { html += prompt + text + "\n"; step++; char = 0; timer = setTimeout(tick, 180 * speed); }
+          else timer = setTimeout(tick, 32 + Math.random() * 30);
+        } else {
+          html += text + "\n";
+          out.innerHTML = html;
+          step++;
+          timer = setTimeout(tick, 260 * speed);
+        }
+      })();
     }
-    tick();
 
     document.getElementById("boot-skip").addEventListener("click", finish);
     boot.addEventListener("click", (e) => { if (e.target === boot) finish(); });
-    document.addEventListener("keydown", function onKey(e) {
-      if (["Escape", "Enter", " "].includes(e.key)) { finish(); document.removeEventListener("keydown", onKey); }
+    document.addEventListener("keydown", (e) => {
+      if (!finished && ["Escape", "Enter", " "].includes(e.key)) { e.preventDefault(); finish(); }
     });
+    playIntro = play;
+
+    let seen = false;
+    try { seen = sessionStorage.getItem("boot-seen") === "1"; } catch (e) { /* ignore */ }
+    if (!seen && !reduceMotion && !new URLSearchParams(location.search).has("nointro")) play();
   }
 
   /* =======================================================
@@ -907,6 +916,163 @@ PROFIL :${PROFILE}`;
     document.addEventListener("langchange", () => { if (data.repos) renderRepos(); });
   }
 
+  /* =======================================================
+     12. Terminal interactif
+     ======================================================= */
+  function initTerminal() {
+    const body = document.getElementById("term-body");
+    const form = document.getElementById("term-form");
+    const input = document.getElementById("term-cmd");
+    const chips = document.getElementById("term-chips");
+    if (!body || !form || !input) return;
+
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const L = () => currentLang();
+    const t = (fr, en) => (L() === "fr" ? fr : en);
+    const k = (x) => `<span class="k">${x}</span>`;
+    const m = (x) => `<span class="m">${x}</span>`;
+    const link = (href, txt) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
+    const FILES = ["about.md", "stack.json", "experience.log", "projects.md", "contact.txt"];
+    const SECTIONS = ["about", "terminal", "skills", "education", "journey", "experience", "projects", "architecture", "github", "videos", "certifications", "associative", "freetime", "contact"];
+    const history = [];
+    let hIdx = 0;
+
+    const COMMANDS = {
+      help: () => t("Commandes disponibles :", "Available commands:") + "\n" + [
+        ["whoami", t("qui suis-je", "who am I")], ["about", t("ma présentation", "about me")], ["skills", t("mes compétences", "my skills")],
+        ["education", t("ma formation", "my education")], ["experience", t("mes expériences", "my experience")], ["projects", t("mes projets", "my projects")],
+        ["certs", "certifications"], ["contact", t("me contacter", "contact me")], ["neofetch", t("résumé façon Linux", "Linux-style summary")],
+        ["goto <section>", t("aller à une section", "jump to a section")], ["lang fr|en", t("changer de langue", "switch language")],
+        ["intro", t("rejouer l'intro", "replay the intro")], ["ls · cat <fichier>", t("lire un fichier", "read a file")],
+        ["history · clear", t("historique, effacer", "history, clear")], ["sudo hire-me", "😉"],
+      ].map(([c, d]) => "  " + k(c.padEnd(18)) + m(d)).join("\n"),
+      whoami: () => `${k("Ilyasse BEN TALEB")} — ${t("élève ingénieur GLSID @ ENSET Mohammedia, à la recherche d'un PFE.", "GLSID engineering student @ ENSET Mohammedia, looking for a final-year internship.")}`,
+      about: () => t(
+        "Je conçois des applications web fiables, du backend Java/Spring à l'interface Angular ou React,\net j'y intègre de l'IA quand elle apporte une vraie valeur (RAG, agents, LLM).",
+        "I build reliable web apps, from Java/Spring backends to Angular or React front ends,\nand I add AI where it brings real value (RAG, agents, LLMs)."),
+      skills: () => [
+        ["backend ", "Java, Spring Boot, Spring Security, FastAPI, Express"],
+        ["frontend", "Angular, React, Next.js, TypeScript, Flutter"],
+        ["ai/data ", "LLM, RAG, agents, prompt engineering, OpenCV, Power BI"],
+        ["database", "PostgreSQL, MySQL, Oracle, MongoDB, Redis, SQLite"],
+        ["devops  ", "Docker, CI/CD, AWS, Git, Linux, Maven, Keycloak"],
+        ["archi   ", "Microservices, REST, CQRS / Event Sourcing, UML"],
+      ].map(([a, b]) => k(a) + " │ " + b).join("\n"),
+      education: () => [
+        ["2024–2027", t("Cycle d'ingénieur GLSID · ENSET Mohammedia", "GLSID engineering degree · ENSET Mohammedia")],
+        ["2021–2024", t("Licence Génie Logiciel · FST Errachidia", "BSc Software Engineering · FST Errachidia")],
+        ["2021     ", t("Bac Sciences expérimentales PC · Kelaat M'Gouna", "High-school diploma, Experimental Sciences · Kelaat M'Gouna")],
+      ].map(([a, b]) => `<span class="s">${a}</span>  ${b}`).join("\n"),
+      experience: () => [
+        ["2026", "SYPEX", t("rapprochement bancaire · Spring Boot, Next.js", "bank reconciliation · Spring Boot, Next.js")],
+        ["2026", "ESFPP", t("gestion pédagogique · Spring Boot, React", "academic management · Spring Boot, React")],
+        ["2026", t("Agence marketing", "Marketing agency"), t("assistant marketing digital", "digital marketing assistant")],
+        ["2026", "E-commerce", t("conseiller commercial", "sales advisor")],
+        ["2025", "DesCustoms", t("data viz · Express, Angular, Power BI", "data viz · Express, Angular, Power BI")],
+        ["2024", "Smart School", t("professeur de maths, 10 mois", "maths teacher, 10 months")],
+      ].map(([y, c, d]) => `<span class="s">${y}</span>  ${k(c.padEnd(16))} ${d}`).join("\n"),
+      projects: () => [
+        ["fraudly", t("LMS IA multi-agents (RAG, LLaMA 3, OpenCV)", "multi-agent AI LMS (RAG, LLaMA 3, OpenCV)"), "fraudly-project"],
+        ["digital-bank", t("banque + chatbot RAG (Spring, Angular)", "bank + RAG chatbot (Spring, Angular)"), "Projet-Spring-Angular-JWT-Digital-Bankin"],
+        ["legal-ai", t("recherche juridique sémantique (Oracle Vector)", "semantic legal search (Oracle Vector)"), "-LEGAL-AI"],
+        ["microservices", "Spring Cloud · CQRS/Axon · Keycloak", "ecommerce-microservices"],
+        ["smart-expense", t("app mobile de dépenses (Flutter)", "expense mobile app (Flutter)"), "Application-Mobile-gestion-depenses"],
+      ].map(([n, d, r]) => `${k(n.padEnd(14))} ${d}  ${link("https://github.com/Ilyasse-ben/" + r, "↗")}`).join("\n"),
+      certs: () => "AWS Academy Graduate — Cloud Foundations  <span class=\"s\">2026</span>\nLinux Essentials (Cisco)                  <span class=\"s\">2025</span>\nPython Essentials 1 (Cisco)               <span class=\"s\">2024</span>",
+      contact: () => `email    ${link("mailto:ilyassebentaleb7@gmail.com", "ilyassebentaleb7@gmail.com")}\nlinkedin ${link("https://www.linkedin.com/in/ilyasse-ben-taleb-a63587373/", "linkedin.com/in/ilyasse-ben-taleb")}\ngithub   ${link("https://github.com/Ilyasse-ben", "github.com/Ilyasse-ben")}`,
+      neofetch: () => {
+        const art = ["   ██╗██████╗ ", "   ██║██╔══██╗", "   ██║██████╔╝", "   ██║██╔══██╗", "   ██║██████╔╝", "   ╚═╝╚═════╝ "];
+        const info = [
+          k("ilyasse") + "@" + k("enset"), "─────────────",
+          k("OS") + ": " + t("Élève ingénieur GLSID", "GLSID engineering student"),
+          k("Host") + ": ENSET Mohammedia", k("Shell") + ": Java · TypeScript · Python",
+          k("Uptime") + ": " + t("3 stages, 45+ dépôts", "3 internships, 45+ repos"),
+        ];
+        return art.map((a, i) => `<span class="p">${a}</span>   ${info[i] || ""}`).join("\n");
+      },
+      ls: () => FILES.map((f) => k(f)).join("  "),
+      cat: (arg) => {
+        const map = { "about.md": "about", "stack.json": "skills", "experience.log": "experience", "projects.md": "projects", "contact.txt": "contact" };
+        if (!arg) return `<span class="err">cat: ${t("nom de fichier manquant", "missing file name")}</span>`;
+        return map[arg] ? COMMANDS[map[arg]]() : `<span class="err">cat: ${esc(arg)}: ${t("fichier introuvable", "no such file")}</span>`;
+      },
+      goto: (arg) => {
+        if (!SECTIONS.includes(arg)) return `${t("Sections", "Sections")} : ${SECTIONS.map(k).join(", ")}`;
+        document.getElementById(arg).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        return `<span class="ok">→</span> #${arg}`;
+      },
+      lang: (arg) => {
+        if (arg !== "fr" && arg !== "en") return "usage: lang fr | lang en";
+        setLang(arg);
+        return arg === "fr" ? "Langue : français ✔" : "Language: English ✔";
+      },
+      intro: () => { playIntro(); return t("Lecture de l'intro…", "Playing the intro…"); },
+      history: () => history.map((h, i) => m(String(i + 1).padStart(3)) + "  " + esc(h)).join("\n") || m("(vide)"),
+      pwd: () => "/home/ilyasse/hyperdoc",
+      date: () => new Date().toLocaleString(L() === "fr" ? "fr-FR" : "en-US"),
+      echo: (arg, raw) => esc(raw.replace(/^echo\s*/, "")),
+      sudo: (arg) => arg === "hire-me"
+        ? `<span class="ok">[sudo]</span> ${t("accès accordé ✔ Envoyez-moi un message :", "access granted ✔ Send me a message:")} ${link("mailto:ilyassebentaleb7@gmail.com?subject=PFE", "ilyassebentaleb7@gmail.com")}`
+        : `<span class="err">${t("Permission refusée. Essayez", "Permission denied. Try")}</span> ${k("sudo hire-me")}`,
+      clear: () => { body.innerHTML = ""; return null; },
+    };
+    COMMANDS.certifications = COMMANDS.certs;
+    COMMANDS["?"] = COMMANDS.help;
+
+    function print(html, cls) {
+      const div = document.createElement("div");
+      if (cls) div.className = cls;
+      div.innerHTML = html;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function run(raw) {
+      raw = raw.trim();
+      print(`<span class="p">ilyasse@enset:~$</span> ${esc(raw)}`);
+      if (!raw) return;
+      history.push(raw); hIdx = history.length;
+      const [cmd, ...rest] = raw.split(/\s+/);
+      const fn = COMMANDS[cmd.toLowerCase()];
+      if (!fn) {
+        const guess = Object.keys(COMMANDS).find((c) => c.startsWith(cmd.toLowerCase().slice(0, 2)));
+        print(`<span class="err">${esc(cmd)}: ${t("commande introuvable", "command not found")}.</span> ${guess ? t("Vouliez-vous dire ", "Did you mean ") + k(guess) + " ? " : ""}${t("Tapez", "Type")} ${k("help")}.`);
+        return;
+      }
+      const out = fn(rest.join(" ").toLowerCase(), raw);
+      if (out !== null) print(out);
+    }
+
+    function welcome() {
+      body.innerHTML = "";
+      print(m(t("Bienvenue dans le terminal d'Ilyasse. Tapez ", "Welcome to Ilyasse's terminal. Type ")) + k("help") + m(t(" pour voir les commandes.", " to list the commands.")));
+      run("whoami");
+    }
+
+    form.addEventListener("submit", (e) => { e.preventDefault(); run(input.value); input.value = ""; });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp" && history.length) { e.preventDefault(); hIdx = Math.max(0, hIdx - 1); input.value = history[hIdx]; }
+      else if (e.key === "ArrowDown") { e.preventDefault(); hIdx = Math.min(history.length, hIdx + 1); input.value = history[hIdx] || ""; }
+      else if (e.key === "Tab") {
+        e.preventDefault();
+        const v = input.value.trim().toLowerCase();
+        const pool = v.startsWith("cat ") ? FILES.map((f) => "cat " + f) : v.startsWith("goto ") ? SECTIONS.map((s) => "goto " + s) : Object.keys(COMMANDS);
+        const hit = pool.find((c) => c.startsWith(v));
+        if (hit) input.value = hit + (pool === Object.keys(COMMANDS) ? " " : "");
+      } else if (e.key === "l" && e.ctrlKey) { e.preventDefault(); body.innerHTML = ""; }
+    });
+    body.addEventListener("click", () => { if (!window.getSelection().toString()) input.focus(); });
+
+    ["help", "whoami", "skills", "projects", "experience", "neofetch", "sudo hire-me", "clear"].forEach((c) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = c;
+      b.addEventListener("click", () => { run(c); input.focus({ preventScroll: true }); });
+      chips.appendChild(b);
+    });
+    document.getElementById("term-replay").addEventListener("click", () => playIntro());
+    welcome();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initLang();
     initBoot();
@@ -915,6 +1081,7 @@ PROFIL :${PROFILE}`;
     initArchitecture();
     initJourney();
     initGitHub();
+    initTerminal();
     initTechSphere();
     initTilt();
     initTyped();
