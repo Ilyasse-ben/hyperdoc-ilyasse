@@ -376,11 +376,12 @@
       },
     },
     {
-      src: "",
-      title: { fr: "Pitch — 3 minutes", en: "Pitch — 3 minutes" },
+      src: "videos/pitch-mcp.mp4",
+      poster: "videos/pitch-mcp-poster.jpg",
+      title: { fr: "Pitch — MCP : connecter les agents IA au monde réel (en anglais)", en: "Pitch — MCP: Connecting AI Agents to the Real World" },
       points: {
-        fr: ["Le problème", "La solution en une phrase", "La valeur : temps, coût, risque", "La preuve : démo, prototype, résultats", "Les risques et la demande claire"],
-        en: ["The problem", "The solution in one sentence", "The value: time, cost, risk", "The proof: demo, prototype, results", "Risks and a clear ask"],
+        fr: ["Le problème : une IA intelligente… mais déconnectée des bases de données, applications et fichiers", "La solution : MCP, le Model Context Protocol", "La valeur : pourquoi MCP compte", "Un exemple : un assistant IA en entreprise", "Les risques : plus de pouvoir demande plus de contrôle", "Conclusion : MCP connecte l'IA au monde réel, pour des tâches utiles et pas seulement des réponses"],
+        en: ["The problem: smart AI… but disconnected from databases, apps and files", "The solution: MCP, the Model Context Protocol", "The value: why MCP matters", "An example: an AI assistant in a company", "The risks: more power needs more control", "Conclusion: MCP connects AI to the real world — useful tasks, not just answers"],
       },
     },
     {
