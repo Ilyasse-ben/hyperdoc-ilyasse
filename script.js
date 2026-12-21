@@ -616,11 +616,165 @@ PROFIL :${PROFILE}`;
     refreshTexts();
   }
 
+  /* =======================================================
+     9. Architecture microservices animée (SVG)
+     ======================================================= */
+  const ARCH = {
+    nodes: {
+      client:  { x: 88,  y: 220, ic: "🖥️", t: "Client", st: "Angular · Next.js",
+        d: { fr: "Interface web : Angular ou React/Next.js. Elle envoie le jeton JWT à chaque appel.", en: "Web UI: Angular or React/Next.js. It sends the JWT token with every call." }, tags: ["Angular", "Next.js", "TypeScript"] },
+      gateway: { x: 280, y: 220, ic: "🚪", t: "API Gateway", st: "Spring Cloud",
+        d: { fr: "Point d'entrée unique : routage vers les services, vérification du jeton, limitation de débit.", en: "Single entry point: routing to services, token checks, rate limiting." }, tags: ["Spring Cloud Gateway"] },
+      auth:    { x: 280, y: 70,  ic: "🔐", t: "Keycloak", st: "OAuth2 · OIDC",
+        d: { fr: "Serveur d'identité : connexion, rôles et émission des jetons JWT (OAuth2 / OpenID Connect).", en: "Identity server: login, roles and JWT issuing (OAuth2 / OpenID Connect)." }, tags: ["Keycloak", "OAuth2", "OIDC", "JWT"] },
+      disc:    { x: 280, y: 370, ic: "🧭", t: "Discovery", st: "Eureka · Config",
+        d: { fr: "Annuaire des services et configuration centralisée : les services se trouvent sans adresse codée en dur.", en: "Service registry and central config: services find each other without hard-coded addresses." }, tags: ["Eureka", "Config Server"] },
+      svcA:    { x: 510, y: 90,  ic: "👤", t: "Comptes", st: "Spring Boot", tEn: "Accounts",
+        d: { fr: "Service des clients et des comptes : API REST, Spring Data JPA, règles métier.", en: "Customers & accounts service: REST API, Spring Data JPA, business rules." }, tags: ["Spring Boot", "JPA", "REST"] },
+      svcB:    { x: 510, y: 220, ic: "⚡", t: "Opérations", st: "Axon · CQRS", tEn: "Operations",
+        d: { fr: "Commandes et événements séparés (CQRS) : chaque virement devient un événement rejouable (Event Sourcing).", en: "Commands and events kept apart (CQRS): each transfer becomes a replayable event (Event Sourcing)." }, tags: ["Axon", "CQRS", "Event Sourcing"] },
+      svcAI:   { x: 510, y: 350, ic: "🤖", t: "Assistant IA", st: "FastAPI · RAG", tEn: "AI assistant",
+        d: { fr: "Retrieval-Augmented Generation : on cherche les passages utiles dans la base vectorielle, puis le LLM rédige la réponse avec ses sources.", en: "Retrieval-Augmented Generation: relevant passages are fetched from the vector store, then the LLM writes the answer with sources." }, tags: ["FastAPI", "RAG", "Embeddings"] },
+      db1:     { x: 760, y: 90,  ic: "🐘", t: "PostgreSQL", st: "SQL",
+        d: { fr: "Base relationnelle du service Comptes (une base par service).", en: "Relational database of the Accounts service (one database per service)." }, tags: ["PostgreSQL", "MySQL"] },
+      db2:     { x: 760, y: 220, ic: "🗂️", t: "Event store", st: "Axon Server",
+        d: { fr: "Journal des événements : l'état d'un compte se reconstruit en rejouant ses événements.", en: "Event log: an account's state is rebuilt by replaying its events." }, tags: ["Axon Server"] },
+      vec:     { x: 760, y: 320, ic: "🧮", t: "Vector DB", st: "Oracle AI Vector",
+        d: { fr: "Stocke les documents sous forme d'embeddings pour la recherche sémantique.", en: "Stores documents as embeddings for semantic search." }, tags: ["Oracle AI Vector Search", "Embeddings"] },
+      llm:     { x: 760, y: 400, ic: "🧠", t: "LLM", st: "LLaMA 3 · OpenAI",
+        d: { fr: "Modèle de langage (local avec Ollama ou via API) qui génère la réponse finale.", en: "Language model (local with Ollama or via API) that writes the final answer." }, tags: ["LLaMA 3", "OpenAI", "Ollama"] },
+    },
+    edges: [["client", "gateway"], ["gateway", "auth"], ["gateway", "disc"], ["gateway", "svcA"], ["gateway", "svcB"], ["gateway", "svcAI"],
+            ["svcA", "db1"], ["svcB", "db2"], ["svcB", "svcA"], ["svcAI", "vec"], ["svcAI", "llm"]],
+    flows: {
+      login:   { path: ["client", "gateway", "auth", "gateway", "client"], color: "#fbbf24",
+                 log: { fr: "POST /auth → Keycloak vérifie l'identité et renvoie un JWT ✔", en: "POST /auth → Keycloak checks identity and returns a JWT ✔" } },
+      account: { path: ["client", "gateway", "svcA", "db1", "svcA", "gateway", "client"], color: "#22c55e",
+                 log: { fr: "GET /accounts/42 → Gateway → service Comptes → PostgreSQL → 200 OK ✔", en: "GET /accounts/42 → Gateway → Accounts service → PostgreSQL → 200 OK ✔" } },
+      event:   { path: ["client", "gateway", "svcB", "db2", "svcB", "svcA", "db1"], color: "#93c5fd",
+                 log: { fr: "TransferCommand → événement MoneyTransferred stocké → projection du solde mise à jour ✔", en: "TransferCommand → MoneyTransferred event stored → balance projection updated ✔" } },
+      rag:     { path: ["client", "gateway", "svcAI", "vec", "svcAI", "llm", "svcAI", "gateway", "client"], color: "#c084fc",
+                 log: { fr: "« Quels frais ? » → recherche vectorielle → contexte → LLM → réponse sourcée ✔", en: "\"What fees?\" → vector search → context → LLM → sourced answer ✔" } },
+    },
+  };
+
+  function initArchitecture() {
+    const svg = document.getElementById("arch-svg");
+    const panel = document.getElementById("arch-panel");
+    const log = document.getElementById("arch-log");
+    if (!svg || !panel) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const el = (tag, attrs, parent) => {
+      const e = document.createElementNS(NS, tag);
+      Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
+      (parent || svg).appendChild(e);
+      return e;
+    };
+    const W = 158, H = 52;
+
+    // Zones
+    [["FRONT", 10, 170, 140, 100], ["EDGE / SECURITY", 195, 30, 170, 390], ["MICROSERVICES", 425, 50, 170, 350], ["DATA & IA", 675, 50, 170, 380]]
+      .forEach(([label, x, y, w, hh]) => {
+        el("rect", { class: "zone", x, y, width: w, height: hh, rx: 14 });
+        const t = el("text", { class: "zone-l", x: x + 10, y: y + 16 }); t.textContent = label;
+      });
+
+    // Liens
+    const edgeEls = {};
+    ARCH.edges.forEach(([a, b]) => {
+      const A = ARCH.nodes[a], B = ARCH.nodes[b];
+      edgeEls[a + ">" + b] = el("line", { class: "edge", x1: A.x, y1: A.y, x2: B.x, y2: B.y });
+    });
+    const edgeFor = (a, b) => edgeEls[a + ">" + b] || edgeEls[b + ">" + a];
+
+    // Blocs
+    const nodeEls = {};
+    Object.entries(ARCH.nodes).forEach(([id, n]) => {
+      const g = el("g", { class: "node", tabindex: "0", role: "button", transform: `translate(${n.x - W / 2},${n.y - H / 2})` });
+      el("rect", { width: W, height: H, rx: 12 }, g);
+      const ic = el("text", { class: "ic", x: 12, y: 33 }, g); ic.textContent = n.ic;
+      const t = el("text", { class: "t", x: 40, y: 23 }, g); t.dataset.id = id;
+      const st = el("text", { class: "st", x: 40, y: 40 }, g); st.textContent = n.st;
+      g.addEventListener("click", () => select(id));
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(id); } });
+      nodeEls[id] = g;
+    });
+
+    const packetLayer = el("g", {});
+    let selected = "gateway";
+
+    function labels() {
+      const lang = currentLang();
+      svg.querySelectorAll(".node .t").forEach((t) => {
+        const n = ARCH.nodes[t.dataset.id];
+        t.textContent = lang === "en" && n.tEn ? n.tEn : n.t;
+      });
+    }
+
+    function select(id) {
+      selected = id;
+      const n = ARCH.nodes[id], lang = currentLang();
+      Object.entries(nodeEls).forEach(([k, g]) => g.classList.toggle("sel", k === id));
+      panel.innerHTML = `<h3><span>${n.ic}</span>${lang === "en" && n.tEn ? n.tEn : n.t}</h3><p class="meta">${n.st}</p><p>${n.d[lang]}</p><div class="tags">${n.tags.map((x) => `<span class="tag">${x}</span>`).join("")}</div>`;
+    }
+
+    // Envoi d'un paquet le long d'un chemin de blocs
+    let running = false;
+    function runFlow(name) {
+      if (running) return Promise.resolve();
+      running = true;
+      const flow = ARCH.flows[name];
+      document.querySelectorAll("[data-flow]").forEach((b) => b.classList.toggle("on", b.dataset.flow === name));
+      log.textContent = "";
+      const dot = el("circle", { class: "pkt", r: 7, fill: flow.color, color: flow.color }, packetLayer);
+      const hop = (i) => new Promise((resolve) => {
+        if (i >= flow.path.length - 1) return resolve();
+        const A = ARCH.nodes[flow.path[i]], B = ARCH.nodes[flow.path[i + 1]];
+        const line = edgeFor(flow.path[i], flow.path[i + 1]);
+        if (line) line.classList.add("hot");
+        nodeEls[flow.path[i]].classList.add("pulse");
+        const dur = reduceMotion ? 1 : 520, t0 = performance.now();
+        (function step(now) {
+          const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          dot.setAttribute("cx", A.x + (B.x - A.x) * e);
+          dot.setAttribute("cy", A.y + (B.y - A.y) * e);
+          if (k < 1) requestAnimationFrame(step);
+          else {
+            nodeEls[flow.path[i]].classList.remove("pulse");
+            setTimeout(() => { if (line) line.classList.remove("hot"); }, 400);
+            resolve(hop(i + 1));
+          }
+        })(t0);
+      });
+      return hop(0).then(() => {
+        const last = nodeEls[flow.path[flow.path.length - 1]];
+        last.classList.add("pulse");
+        setTimeout(() => last.classList.remove("pulse"), 500);
+        dot.remove();
+        log.textContent = "> " + flow.log[currentLang()];
+        running = false;
+      });
+    }
+
+    document.querySelectorAll("[data-flow]").forEach((b) => b.addEventListener("click", () => { auto = false; runFlow(b.dataset.flow); }));
+
+    // Démo automatique quand la section est visible
+    let auto = !reduceMotion, visible = false, idx = 0;
+    const names = Object.keys(ARCH.flows);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.3 }).observe(svg);
+    setInterval(() => { if (auto && visible && !running && !document.hidden) runFlow(names[idx++ % names.length]); }, 4200);
+
+    document.addEventListener("langchange", () => { labels(); select(selected); });
+    labels();
+    select(selected);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initLang();
     initBoot();
     initVideos();
     initChat();
+    initArchitecture();
     initTechSphere();
     initTilt();
     initTyped();

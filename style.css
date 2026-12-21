@@ -233,6 +233,30 @@ h3 { font-size: 1.15rem; }
 .pill { display: inline-block; font-family: var(--mono); font-size: .7rem; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; background: rgba(34,197,94,.15); color: var(--accent); }
 .pill.done { background: rgba(255,255,255,.06); color: var(--muted); }
 
+/* ---------- Architecture ---------- */
+.arch-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.arch-controls .btn { padding: 8px 14px; font-size: .85rem; }
+.arch-controls .btn.on { border-color: var(--accent); background: rgba(34,197,94,.12); }
+.arch-wrap { display: grid; grid-template-columns: 1fr 280px; gap: 16px; }
+.arch-board { padding: 10px; overflow: hidden; }
+#arch-svg { width: 100%; height: auto; display: block; }
+#arch-svg .edge { stroke: rgba(156,163,175,.25); stroke-width: 1.5; fill: none; stroke-dasharray: 5 6; animation: dash 1.2s linear infinite; }
+#arch-svg .edge.hot { stroke: var(--accent); stroke-opacity: .8; stroke-width: 2; }
+@keyframes dash { to { stroke-dashoffset: -22; } }
+#arch-svg .node { cursor: pointer; }
+#arch-svg .node rect { fill: #111827; stroke: rgba(156,163,175,.3); stroke-width: 1.2; transition: stroke .3s, fill .3s; }
+#arch-svg .node:hover rect, #arch-svg .node.sel rect { stroke: var(--accent); fill: #13261b; }
+#arch-svg .node.pulse rect { stroke: var(--accent); fill: #14301f; }
+#arch-svg .node .t { fill: #e5e7eb; font: 600 14px "Space Grotesk", sans-serif; }
+#arch-svg .node .st { fill: #94a3b8; font: 10px "JetBrains Mono", monospace; }
+#arch-svg .node .ic { font-size: 18px; }
+#arch-svg .zone { fill: rgba(34,197,94,.03); stroke: rgba(34,197,94,.15); stroke-dasharray: 4 5; }
+#arch-svg .zone-l { fill: rgba(34,197,94,.55); font: 10px "JetBrains Mono", monospace; letter-spacing: .08em; }
+#arch-svg .pkt { filter: drop-shadow(0 0 6px currentColor); }
+.arch-panel h3 { display: flex; align-items: center; gap: 8px; }
+.arch-panel p { color: var(--muted); font-size: .9rem; margin: 8px 0; }
+.arch-log { margin-top: 10px; font-family: var(--mono); font-size: .8rem; color: var(--accent); min-height: 1.4em; }
+
 /* ---------- Vidéos ---------- */
 .video-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .video-tabs button {
@@ -375,7 +399,7 @@ footer { text-align: center; padding: 40px 16px 60px; color: var(--muted); font-
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .video-stage, .about-grid, .hero-grid { grid-template-columns: 1fr; }
+  .video-stage, .about-grid, .hero-grid, .arch-wrap { grid-template-columns: 1fr; }
   .hero-visual { margin: 10px auto 0; max-width: 380px; order: -1; }
   .facts { grid-template-columns: 1fr; }
   .edu-path::before { left: 6px; }
