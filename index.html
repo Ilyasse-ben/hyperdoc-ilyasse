@@ -371,6 +371,27 @@
 
   <footer>© 2026 Ilyasse BEN TALEB — Hyperdoc · ENSET Mohammedia · Pr. Abderrahim CHALFAOUAT</footer>
 
+  <!-- ================= CHATBOT ================= -->
+  <button class="chat-fab" id="chat-fab" aria-controls="chat-panel" aria-expanded="false" aria-label="Ouvrir l'assistant / Open assistant">💬</button>
+  <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Assistant" hidden>
+    <div class="chat-head">
+      <span class="dot"></span>
+      <div><strong><span class="fr">Assistant d'Ilyasse</span><span class="en">Ilyasse's assistant</span></strong>
+        <small id="chat-mode">online</small></div>
+      <button id="chat-close" aria-label="Fermer / Close">✕</button>
+    </div>
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <div class="chat-suggest" id="chat-suggest"></div>
+    <form class="chat-form" id="chat-form" autocomplete="off">
+      <label for="chat-input" class="skip"><span class="fr">Votre question</span><span class="en">Your question</span></label>
+      <input id="chat-input" maxlength="500" required>
+      <button type="submit" aria-label="Envoyer / Send">➤</button>
+    </form>
+    <p class="chat-note"><span class="fr">Réponses générées par IA, à vérifier.</span><span class="en">AI-generated answers, please double-check.</span></p>
+  </div>
+
+  <!-- Configuration locale facultative (non versionnée) : window.HYPERDOC_CONFIG = { groqKey, endpoint } -->
+  <script src="config.js" onerror="void 0"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
   <script src="script.js" defer></script>
 </body>
