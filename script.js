@@ -160,8 +160,131 @@
     });
   }
 
+  /* =======================================================
+     3. Langue FR / EN (français par défaut)
+     ======================================================= */
+  const META = {
+    fr: {
+      title: "Ilyasse BEN TALEB — Ingénieur logiciel & IA | Hyperdoc",
+      description: "Hyperdoc d'Ilyasse BEN TALEB, élève ingénieur en Génie Logiciel et Systèmes Informatiques Distribués à l'ENSET Mohammedia. Java, Spring Boot, Angular, IA (RAG, LLM), microservices. À la recherche d'un PFE.",
+      typed: ["Spring Boot · microservices", "IA générative · RAG · agents", "Angular · Next.js · Docker", "À la recherche d'un PFE 🚀"],
+    },
+    en: {
+      title: "Ilyasse BEN TALEB — Software & AI Engineer | Hyperdoc",
+      description: "Hyperdoc of Ilyasse BEN TALEB, Software Engineering & Distributed Systems student at ENSET Mohammedia. Java, Spring Boot, Angular, AI (RAG, LLM), microservices. Looking for a final-year internship.",
+      typed: ["Spring Boot · microservices", "Generative AI · RAG · agents", "Angular · Next.js · Docker", "Looking for a final-year internship 🚀"],
+    },
+  };
+
+  function currentLang() { return document.documentElement.dataset.lang || "fr"; }
+
+  function setLang(lang) {
+    if (!META[lang]) lang = "fr";
+    const root = document.documentElement;
+    root.dataset.lang = lang;
+    root.lang = lang;
+    document.title = META[lang].title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", META[lang].description);
+    document.querySelectorAll("[data-set-lang]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.setLang === lang))
+    );
+    try { localStorage.setItem("lang", lang); } catch (e) { /* stockage indisponible */ }
+    document.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
+  }
+
+  function initLang() {
+    const fromUrl = new URLSearchParams(location.search).get("lang");
+    let saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (e) { /* ignore */ }
+    setLang(fromUrl || saved || "fr");
+    document.querySelectorAll("[data-set-lang]").forEach((b) =>
+      b.addEventListener("click", () => setLang(b.dataset.setLang))
+    );
+  }
+
+  /* =======================================================
+     4. Texte qui s'écrit tout seul
+     ======================================================= */
+  function initTyped() {
+    const el = document.getElementById("typed");
+    if (!el) return;
+    let item = 0, char = 0, deleting = false, timer;
+    function tick() {
+      const words = META[currentLang()].typed;
+      const word = words[item % words.length];
+      char += deleting ? -1 : 1;
+      el.textContent = word.slice(0, char);
+      let delay = deleting ? 35 : 70;
+      if (!deleting && char >= word.length) { deleting = true; delay = 1600; }
+      else if (deleting && char <= 0) { deleting = false; item++; delay = 300; }
+      timer = setTimeout(tick, delay);
+    }
+    if (reduceMotion) { el.textContent = META[currentLang()].typed[0]; return; }
+    tick();
+    document.addEventListener("langchange", () => { clearTimeout(timer); char = 0; deleting = false; tick(); });
+  }
+
+  /* =======================================================
+     5. Onglets accessibles (expériences)
+     ======================================================= */
+  function initTabs() {
+    document.querySelectorAll('[role="tablist"]').forEach((list) => {
+      const tabs = [...list.querySelectorAll('[role="tab"]')];
+      function select(tab) {
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.setAttribute("aria-selected", String(on));
+          t.tabIndex = on ? 0 : -1;
+          const panel = document.getElementById(t.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !on;
+        });
+      }
+      tabs.forEach((t, i) => {
+        t.addEventListener("click", () => select(t));
+        t.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+          select(next); next.focus();
+        });
+      });
+    });
+  }
+
+  /* =======================================================
+     6. Navigation : menu mobile, lien actif, apparitions
+     ======================================================= */
+  function initNav() {
+    const toggle = document.querySelector(".nav-toggle");
+    const links = document.getElementById("nav-links");
+    if (toggle && links) {
+      toggle.addEventListener("click", () => {
+        const open = links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+      links.addEventListener("click", (e) => {
+        if (e.target.closest("a")) { links.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+      });
+    }
+
+    const navLinks = [...document.querySelectorAll(".nav a")];
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+        if (entry.isIntersecting && entry.target.id) {
+          navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll("main section").forEach((s) => io.observe(s));
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    initLang();
     initScene();
     initTilt();
+    initTyped();
+    initTabs();
+    initNav();
   });
 })();
