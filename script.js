@@ -279,8 +279,106 @@
     document.querySelectorAll("main section").forEach((s) => io.observe(s));
   }
 
+  /* =======================================================
+     7. Vidéos
+     -------------------------------------------------------
+     Pour ajouter une vidéo, renseigner "src" :
+       - un lien YouTube  : "https://youtu.be/XXXXXXXXXXX"
+       - ou un fichier    : "videos/cv.mp4"
+     Tant que "src" est vide, un écran d'attente s'affiche.
+     ======================================================= */
+  const VIDEOS = [
+    {
+      src: "",
+      title: { fr: "CV vidéo — 1 minute", en: "Video resume — 1 minute" },
+      points: {
+        fr: ["Salutation et présentation rapide", "Le poste recherché : un PFE en ingénierie logicielle", "Un exemple d'expérience : SYPEX, rapprochement bancaire", "3 compétences techniques et 3 savoir-être", "Une phrase de clôture forte"],
+        en: ["Greeting and short introduction", "Target position: a final-year software engineering internship", "One past experience: SYPEX, bank reconciliation", "3 hard skills and 3 soft skills", "A strong closing statement"],
+      },
+    },
+    {
+      src: "",
+      title: { fr: "Pitch — 3 minutes", en: "Pitch — 3 minutes" },
+      points: {
+        fr: ["Le problème", "La solution en une phrase", "La valeur : temps, coût, risque", "La preuve : démo, prototype, résultats", "Les risques et la demande claire"],
+        en: ["The problem", "The solution in one sentence", "The value: time, cost, risk", "The proof: demo, prototype, results", "Risks and a clear ask"],
+      },
+    },
+    {
+      src: "",
+      title: { fr: "Visite de l'hyperdoc — 1 minute", en: "Hyperdoc tour — 1 minute" },
+      points: {
+        fr: ["Comment l'hyperdoc est organisé", "Les sections clés : expériences, projets, certifications", "Le chatbot et la version anglaise"],
+        en: ["How the hyperdoc is organised", "Key sections: experience, projects, certifications", "The chatbot and the English version"],
+      },
+    },
+  ];
+
+  function youtubeId(url) {
+    const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  function initVideos() {
+    const frame = document.getElementById("video-frame");
+    const info = document.getElementById("video-info");
+    const tabs = [...document.querySelectorAll("[data-video]")];
+    if (!frame || !info) return;
+    let index = 0;
+
+    function render() {
+      const lang = currentLang();
+      const v = VIDEOS[index];
+      tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === index)));
+      frame.innerHTML = "";
+      const yt = v.src && youtubeId(v.src);
+      if (yt) {
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${yt}`;
+        iframe.title = v.title[lang];
+        iframe.loading = "lazy";
+        iframe.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+        frame.appendChild(iframe);
+      } else if (v.src) {
+        const video = document.createElement("video");
+        video.src = v.src; video.controls = true; video.preload = "metadata";
+        frame.appendChild(video);
+      } else {
+        frame.innerHTML = `<div class="video-placeholder"><div><div class="play">▶</div>${
+          lang === "fr" ? "Vidéo bientôt disponible" : "Video coming soon"}<br><small>${v.title[lang]}</small></div></div>`;
+      }
+      info.innerHTML = `<h3>${v.title[lang]}</h3><p class="meta" style="margin:6px 0 10px">${
+        lang === "fr" ? "Au programme :" : "What it covers:"}</p><ol>${v.points[lang].map((p) => `<li>${p}</li>`).join("")}</ol>`;
+    }
+
+    function go(i) {
+      index = (i + VIDEOS.length) % VIDEOS.length;
+      render();
+      history.replaceState(null, "", `#v${index + 1}`);
+    }
+
+    tabs.forEach((t) => t.addEventListener("click", () => go(Number(t.dataset.video))));
+    document.getElementById("video-prev").addEventListener("click", () => go(index - 1));
+    document.getElementById("video-next").addEventListener("click", () => go(index + 1));
+    document.addEventListener("keydown", (e) => {
+      if (e.target.closest("input, textarea, [contenteditable]")) return;
+      const sec = document.getElementById("videos").getBoundingClientRect();
+      const inView = sec.top < window.innerHeight * 0.6 && sec.bottom > window.innerHeight * 0.3;
+      if (["1", "2", "3"].includes(e.key)) go(Number(e.key) - 1);
+      else if (inView && e.key === "ArrowRight") go(index + 1);
+      else if (inView && e.key === "ArrowLeft") go(index - 1);
+    });
+    document.addEventListener("langchange", render);
+
+    const m = location.hash.match(/^#v([1-3])$/);
+    if (m) index = Number(m[1]) - 1;
+    render();
+    if (m) document.getElementById("videos").scrollIntoView();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initLang();
+    initVideos();
     initScene();
     initTilt();
     initTyped();
