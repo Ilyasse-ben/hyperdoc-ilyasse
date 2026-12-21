@@ -815,6 +815,98 @@ PROFIL :${PROFILE}`;
     update();
   }
 
+  /* =======================================================
+     11. Activité GitHub (données publiques en direct)
+     ======================================================= */
+  const GH_USER = "Ilyasse-ben";
+  const LANG_COLORS = { Java: "#b07219", Python: "#3572A5", JavaScript: "#f1e05a", TypeScript: "#3178c6", HTML: "#e34c26",
+    CSS: "#563d7c", Dart: "#00B4AB", "Jupyter Notebook": "#DA5B0B", PHP: "#4F5D95", Other: "#6b7280" };
+
+  function animateCount(el, value) {
+    if (!el) return;
+    if (reduceMotion) { el.textContent = value; return; }
+    const t0 = performance.now(), dur = 1400;
+    (function step(now) {
+      const k = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(value * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function timeAgo(date, lang) {
+    const days = Math.round((Date.now() - new Date(date)) / 864e5);
+    if (days < 1) return lang === "fr" ? "aujourd'hui" : "today";
+    if (days < 30) return lang === "fr" ? `il y a ${days} j` : `${days}d ago`;
+    const m = Math.round(days / 30);
+    return lang === "fr" ? `il y a ${m} mois` : `${m}mo ago`;
+  }
+
+  function initGitHub() {
+    const section = document.getElementById("github");
+    const grid = document.getElementById("gh-grid");
+    if (!section || !grid) return;
+    let started = false;
+    const data = { contrib: null, repos: null };
+
+    function renderContrib() {
+      const days = data.contrib;
+      if (!days) { grid.innerHTML = `<p class="meta">${currentLang() === "fr" ? "Calendrier indisponible pour le moment." : "Calendar unavailable right now."}</p>`; return; }
+      // Aligner sur les semaines (colonnes) en commençant un dimanche
+      const pad = new Date(days[0].date).getDay();
+      let html = "";
+      for (let i = 0; i < pad; i++) html += `<i style="visibility:hidden"></i>`;
+      days.forEach((d, i) => {
+        const week = Math.floor((i + pad) / 7);
+        html += `<i class="l${d.level}" style="--d:${(week * 0.018).toFixed(3)}s" title="${d.date} · ${d.count}"></i>`;
+      });
+      grid.innerHTML = html;
+      requestAnimationFrame(() => grid.classList.add("on"));
+      const total = days.reduce((n, d) => n + d.count, 0);
+      let best = 0, cur = 0;
+      days.forEach((d) => { cur = d.count > 0 ? cur + 1 : 0; best = Math.max(best, cur); });
+      animateCount(document.getElementById("gh-contrib"), total);
+      animateCount(document.getElementById("gh-streak"), best);
+    }
+
+    function renderRepos() {
+      const repos = data.repos;
+      if (!repos) return;
+      const lang = currentLang();
+      animateCount(document.getElementById("gh-repos"), repos.length);
+      const counts = {};
+      repos.forEach((r) => { if (r.language) counts[r.language] = (counts[r.language] || 0) + 1; });
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      animateCount(document.getElementById("gh-langs"), sorted.length);
+      const top = sorted.slice(0, 6);
+      const rest = sorted.slice(6).reduce((n, [, c]) => n + c, 0);
+      if (rest) top.push(["Other", rest]);
+      const sum = top.reduce((n, [, c]) => n + c, 0);
+      const bar = document.getElementById("gh-langbar"), list = document.getElementById("gh-langlist");
+      bar.innerHTML = top.map(([l]) => `<b style="background:${LANG_COLORS[l] || "#6b7280"}"></b>`).join("");
+      requestAnimationFrame(() => [...bar.children].forEach((b, i) => { b.style.width = (top[i][1] / sum * 100) + "%"; }));
+      list.innerHTML = top.map(([l, c]) => `<li><i style="background:${LANG_COLORS[l] || "#6b7280"}"></i>${l === "Other" ? (lang === "fr" ? "Autres" : "Other") : l}<em>${Math.round(c / sum * 100)}%</em></li>`).join("");
+      const recent = [...repos].sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at)).slice(0, 5);
+      document.getElementById("gh-recent").innerHTML = recent.map((r) =>
+        `<li><span class="h">${r.language || "—"}</span><a href="${r.html_url}" target="_blank" rel="noopener">${r.name.replace(/^-/, "")}</a><span class="when">${timeAgo(r.pushed_at, lang)}</span></li>`).join("");
+    }
+
+    async function load() {
+      const [c, r] = await Promise.allSettled([
+        fetch(`https://github-contributions-api.jogruber.de/v4/${GH_USER}?y=last`).then((x) => x.ok ? x.json() : Promise.reject(x.status)),
+        fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=pushed`).then((x) => x.ok ? x.json() : Promise.reject(x.status)),
+      ]);
+      if (c.status === "fulfilled") data.contrib = c.value.contributions;
+      if (r.status === "fulfilled") data.repos = r.value.filter((x) => !x.fork);
+      renderContrib();
+      renderRepos();
+    }
+
+    new IntersectionObserver(([e], obs) => {
+      if (e.isIntersecting && !started) { started = true; obs.disconnect(); load(); }
+    }, { rootMargin: "200px" }).observe(section);
+    document.addEventListener("langchange", () => { if (data.repos) renderRepos(); });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initLang();
     initBoot();
@@ -822,6 +914,7 @@ PROFIL :${PROFILE}`;
     initChat();
     initArchitecture();
     initJourney();
+    initGitHub();
     initTechSphere();
     initTilt();
     initTyped();
