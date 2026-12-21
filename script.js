@@ -367,7 +367,8 @@
      ======================================================= */
   const VIDEOS = [
     {
-      src: "",
+      src: "videos/cv-video.mp4",
+      poster: "videos/cv-video-poster.jpg",
       title: { fr: "CV vidéo — 1 minute", en: "Video resume — 1 minute" },
       points: {
         fr: ["Salutation et présentation rapide", "Le poste recherché : un PFE en ingénierie logicielle", "Un exemple d'expérience : SYPEX, rapprochement bancaire", "3 compétences techniques et 3 savoir-être", "Une phrase de clôture forte"],
@@ -419,7 +420,9 @@
         frame.appendChild(iframe);
       } else if (v.src) {
         const video = document.createElement("video");
-        video.src = v.src; video.controls = true; video.preload = "metadata";
+        video.src = v.src; video.controls = true; video.preload = "metadata"; video.playsInline = true;
+        if (v.poster) video.poster = v.poster;
+        video.setAttribute("aria-label", v.title[lang]);
         frame.appendChild(video);
       } else {
         frame.innerHTML = `<div class="video-placeholder"><div><div class="play">▶</div>${
