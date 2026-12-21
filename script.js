@@ -7,6 +7,69 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* =======================================================
+     0. Intro terminal (une fois par session)
+     ======================================================= */
+  function initBoot() {
+    const boot = document.getElementById("boot");
+    const out = document.getElementById("boot-text");
+    if (!boot || !out) return;
+    let seen = false;
+    try { seen = sessionStorage.getItem("boot-seen") === "1"; } catch (e) { /* ignore */ }
+    if (seen || reduceMotion || new URLSearchParams(location.search).has("nointro")) return;
+
+    const fr = currentLang() === "fr";
+    // [type, texte] : "cmd" est tapé lettre par lettre, "out" s'affiche d'un coup
+    const script = [
+      ["cmd", "whoami"],
+      ["out", '<span class="k">Ilyasse BEN TALEB</span> — ' + (fr ? "élève ingénieur GLSID @ ENSET Mohammedia" : "GLSID engineering student @ ENSET Mohammedia")],
+      ["cmd", "cat stack.json"],
+      ["out", '{ <span class="k">"backend"</span>: [<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>], <span class="k">"front"</span>: [<span class="s">"Angular"</span>, <span class="s">"React"</span>],\n  <span class="k">"ai"</span>: [<span class="s">"RAG"</span>, <span class="s">"LLM"</span>, <span class="s">"agents"</span>], <span class="k">"ops"</span>: [<span class="s">"Docker"</span>, <span class="s">"AWS"</span>] }'],
+      ["cmd", "ls ~/github | wc -l"],
+      ["out", fr ? "45+ dépôts publics sur github.com/Ilyasse-ben" : "45+ public repositories on github.com/Ilyasse-ben"],
+      ["cmd", "./start-hyperdoc.sh --lang=" + (fr ? "fr" : "en")],
+      ["out", '<span class="ok">✔</span> ' + (fr ? "Hyperdoc prêt. Bienvenue !" : "Hyperdoc ready. Welcome!")],
+    ];
+
+    boot.hidden = false;
+    document.body.style.overflow = "hidden";
+    let html = "", step = 0, char = 0, timer, finished = false;
+    const prompt = '<span class="p">$</span> ';
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      try { sessionStorage.setItem("boot-seen", "1"); } catch (e) { /* ignore */ }
+      boot.classList.add("done");
+      document.body.style.overflow = "";
+      setTimeout(() => { boot.hidden = true; }, 650);
+    }
+
+    function tick() {
+      if (step >= script.length) { timer = setTimeout(finish, 700); return; }
+      const [type, text] = script[step];
+      if (type === "cmd") {
+        char++;
+        out.innerHTML = html + prompt + text.slice(0, char) + '<span class="cur">&nbsp;</span>';
+        if (char >= text.length) { html += prompt + text + "\n"; step++; char = 0; timer = setTimeout(tick, 180); }
+        else timer = setTimeout(tick, 32 + Math.random() * 30);
+      } else {
+        html += text + "\n";
+        out.innerHTML = html;
+        step++;
+        timer = setTimeout(tick, 260);
+      }
+    }
+    tick();
+
+    document.getElementById("boot-skip").addEventListener("click", finish);
+    boot.addEventListener("click", (e) => { if (e.target === boot) finish(); });
+    document.addEventListener("keydown", function onKey(e) {
+      if (["Escape", "Enter", " "].includes(e.key)) { finish(); document.removeEventListener("keydown", onKey); }
+    });
+  }
+
+  /* =======================================================
      1. Sphère 3D des technologies (Canvas 2D, sans librairie)
      -------------------------------------------------------
      Les logos sont placés sur une sphère (répartition de
@@ -555,6 +618,7 @@ PROFIL :${PROFILE}`;
 
   document.addEventListener("DOMContentLoaded", () => {
     initLang();
+    initBoot();
     initVideos();
     initChat();
     initTechSphere();

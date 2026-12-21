@@ -59,6 +59,15 @@
   </script>
 </head>
 <body>
+  <!-- Intro terminal (une fois par session, passable) -->
+  <div id="boot" class="boot" hidden>
+    <div class="boot-win" role="presentation">
+      <div class="boot-bar"><i></i><i></i><i></i><span>ilyasse@enset: ~/hyperdoc</span></div>
+      <pre id="boot-text" aria-hidden="true"></pre>
+      <button id="boot-skip" class="boot-skip"><span class="fr">Passer</span><span class="en">Skip</span> ⏎</button>
+    </div>
+  </div>
+
   <a class="skip" href="#main">
     <span class="fr">Aller au contenu</span><span class="en">Skip to content</span>
   </a>
