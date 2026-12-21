@@ -7,143 +7,146 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* =======================================================
-     1. Animation 3D (Three.js)
+     1. Sphère 3D des technologies (Canvas 2D, sans librairie)
+     -------------------------------------------------------
+     Les logos sont placés sur une sphère (répartition de
+     Fibonacci), projetés en perspective et triés par
+     profondeur : ceux de l'arrière passent derrière la photo,
+     ceux de l'avant devant. Rotation auto + glisser-déposer.
      ======================================================= */
-  function initScene() {
-    const canvas = document.getElementById("scene3d");
-    if (!canvas || typeof THREE === "undefined") return;
+  const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/";
+  const TECH = [
+    ["Java", "java/java-original"], ["Spring", "spring/spring-original"], ["Angular", "angular/angular-original"],
+    ["React", "react/react-original"], ["Next.js", "nextjs/nextjs-original"], ["TypeScript", "typescript/typescript-original"],
+    ["JavaScript", "javascript/javascript-original"], ["Python", "python/python-original"], ["FastAPI", "fastapi/fastapi-original"],
+    ["Docker", "docker/docker-original"], ["AWS", "amazonwebservices/amazonwebservices-original-wordmark"], ["Git", "git/git-original"],
+    ["Linux", "linux/linux-original"], ["PostgreSQL", "postgresql/postgresql-original"], ["MySQL", "mysql/mysql-original"],
+    ["MongoDB", "mongodb/mongodb-original"], ["Redis", "redis/redis-original"], ["Oracle", "oracle/oracle-original"],
+    ["Flutter", "flutter/flutter-original"], ["Node.js", "nodejs/nodejs-original"], ["CI/CD", "githubactions/githubactions-original"],
+    ["Maven", "maven/maven-original"], ["OpenCV", "opencv/opencv-original"], ["Postman", "postman/postman-original"],
+    ["LLM", null], ["RAG", null], ["Agents IA", null], ["Keycloak", null], ["Power BI", null], ["Microservices", null],
+  ];
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+  function initTechSphere() {
+    const wrap = document.getElementById("hero-visual");
+    const back = document.getElementById("sphere-back");
+    const front = document.getElementById("sphere-front");
+    if (!wrap || !back || !front) return;
+    const cb = back.getContext("2d"), cf = front.getContext("2d");
 
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0b0f1a, 0.035);
-    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 200);
-    camera.position.set(0, 0, 14);
-
-    const group = new THREE.Group();
-    scene.add(group);
-
-    // Noyau : icosaèdre filaire qui "respire"
-    const coreGeo = new THREE.IcosahedronGeometry(3, 2);
-    const basePositions = coreGeo.attributes.position.array.slice();
-    const core = new THREE.Mesh(
-      coreGeo,
-      new THREE.MeshBasicMaterial({ color: 0x38e8c6, wireframe: true, transparent: true, opacity: 0.35 })
-    );
-    group.add(core);
-
-    // Points sur les sommets du noyau
-    const corePoints = new THREE.Points(
-      coreGeo,
-      new THREE.PointsMaterial({ color: 0x8b5cf6, size: 0.09 })
-    );
-    group.add(corePoints);
-
-    // Anneaux en orbite
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.5 });
-    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.02, 8, 160), ringMat);
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(5.4, 0.015, 8, 160), ringMat.clone());
-    ring2.material.color = new THREE.Color(0x38e8c6);
-    ring1.rotation.x = Math.PI / 2.4;
-    ring2.rotation.y = Math.PI / 3;
-    group.add(ring1, ring2);
-
-    // Petits satellites (les "technos")
-    const satellites = [];
-    const satColors = [0x38e8c6, 0x8b5cf6, 0xf59e0b, 0x22d3ee];
-    for (let i = 0; i < 4; i++) {
-      const s = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.22, 0),
-        new THREE.MeshBasicMaterial({ color: satColors[i], wireframe: true })
-      );
-      s.userData = { r: 4.6 + (i % 2) * 0.8, speed: 0.25 + i * 0.07, phase: (i * Math.PI) / 2, tilt: 0.4 * (i - 1.5) };
-      satellites.push(s);
-      group.add(s);
-    }
-
-    // Champ d'étoiles / particules
-    const COUNT = window.innerWidth < 700 ? 700 : 1600;
-    const starPos = new Float32Array(COUNT * 3);
-    for (let i = 0; i < COUNT; i++) {
-      const r = 12 + Math.random() * 40;
-      const th = Math.random() * Math.PI * 2;
-      const ph = Math.acos(2 * Math.random() - 1);
-      starPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
-      starPos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
-      starPos[i * 3 + 2] = r * Math.cos(ph);
-    }
-    const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-    const stars = new THREE.Points(
-      starGeo,
-      new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.06, transparent: true, opacity: 0.8 })
-    );
-    scene.add(stars);
-
-    // Interaction : souris + scroll
-    const mouse = { x: 0, y: 0 };
-    window.addEventListener("pointermove", (e) => {
-      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-      mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
+    // Points de Fibonacci sur la sphère unité
+    const n = TECH.length;
+    const nodes = TECH.map(([label, icon], i) => {
+      const y = 1 - (i / (n - 1)) * 2;
+      const r = Math.sqrt(1 - y * y);
+      const phi = i * Math.PI * (3 - Math.sqrt(5));
+      let img = null;
+      if (icon) { img = new Image(); img.crossOrigin = "anonymous"; img.src = DEVICON + icon + ".svg"; }
+      return { label, img, x: Math.cos(phi) * r, y, z: Math.sin(phi) * r };
+    });
+    // Liens vers les 3 voisins les plus proches (effet "réseau")
+    const links = [];
+    nodes.forEach((a, i) => {
+      nodes.map((b, j) => ({ j, d: (a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2 }))
+        .filter((o) => o.j > i).sort((p, q) => p.d - q.d).slice(0, 2)
+        .forEach((o) => links.push([i, o.j]));
     });
 
-    function layout() {
-      const w = window.innerWidth, h = window.innerHeight;
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      // Sur grand écran, la forme se place à droite du texte
-      group.position.x = w > 900 ? 4.2 : 0;
-      group.scale.setScalar(w > 900 ? 1 : 0.75);
-      // Sur mobile, la forme passe derrière le texte : on l'atténue
-      core.material.opacity = w > 900 ? 0.35 : 0.16;
-      ringMat.opacity = w > 900 ? 0.5 : 0.25;
+    let size = 0, dpr = 1;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      size = wrap.clientWidth;
+      [back, front].forEach((c) => { c.width = size * dpr; c.height = size * dpr; });
+      [cb, cf].forEach((c) => c.setTransform(dpr, 0, 0, dpr, 0, 0));
     }
-    window.addEventListener("resize", layout);
-    layout();
+    window.addEventListener("resize", resize);
+    resize();
 
-    const clock = new THREE.Clock();
-    const pos = coreGeo.attributes.position;
+    // Rotation : automatique + inertie au glisser
+    let rotX = -0.25, rotY = 0, velX = 0, velY = 0.0035, dragging = false, lastX = 0, lastY = 0;
+    wrap.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; wrap.setPointerCapture(e.pointerId); });
+    wrap.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      velY = (e.clientX - lastX) * 0.005; velX = (e.clientY - lastY) * 0.005;
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    const stop = () => { dragging = false; };
+    wrap.addEventListener("pointerup", stop);
+    wrap.addEventListener("pointercancel", stop);
+
+    function project(p) {
+      const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
+      const x1 = p.x * cy - p.z * sy, z1 = p.x * sy + p.z * cy;
+      const y2 = p.y * cx - z1 * sx, z2 = p.y * sx + z1 * cx;
+      const R = size * 0.4, persp = 2.6 / (2.6 - z2);
+      return { sx: size / 2 + x1 * R * persp, sy: size / 2 + y2 * R * persp, z: z2, s: persp };
+    }
+
+    function drawNode(ctx, node, p) {
+      const depth = (p.z + 1) / 2;                 // 0 = fond, 1 = devant
+      const r = (size * 0.042) * p.s;
+      // Devant la photo : presque transparent pour ne pas cacher le visage
+      const overPhoto = p.z >= 0 && Math.hypot(p.sx - size / 2, p.sy - size / 2) < size * 0.25;
+      const fade = overPhoto ? 0.18 : 1;
+      ctx.globalAlpha = (0.25 + depth * 0.75) * fade;
+      ctx.beginPath(); ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+      ctx.fillStyle = "#f3f4f6"; ctx.fill();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(34,197,94,.7)"; ctx.stroke();
+      if (node.img && node.img.complete && node.img.naturalWidth) {
+        const s = r * 1.25;
+        ctx.drawImage(node.img, p.sx - s / 2, p.sy - s / 2, s, s);
+      } else {
+        ctx.fillStyle = "#166534";
+        ctx.font = `700 ${Math.max(8, r * 0.55)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(node.label.split(" ")[0].slice(0, 4).toUpperCase(), p.sx, p.sy + 1);
+      }
+      if (depth > 0.72 && !overPhoto) {
+        ctx.globalAlpha = (depth - 0.72) / 0.28;
+        ctx.fillStyle = "#e5e7eb";
+        ctx.font = `500 ${Math.max(10, size * 0.024)}px "Space Grotesk", sans-serif`;
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillText(node.label, p.sx, p.sy + r + 4);
+      }
+      ctx.globalAlpha = 1;
+    }
 
     function frame() {
-      const t = clock.getElapsedTime();
-      const scrollRatio = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
-
-      // Déformation douce du noyau
-      for (let i = 0; i < pos.count; i++) {
-        const ix = i * 3;
-        const bx = basePositions[ix], by = basePositions[ix + 1], bz = basePositions[ix + 2];
-        const n = 1 + 0.08 * Math.sin(bx * 1.3 + t * 1.6) * Math.cos(by * 1.1 + t * 1.2) + 0.05 * Math.sin(bz * 1.7 + t);
-        pos.array[ix] = bx * n;
-        pos.array[ix + 1] = by * n;
-        pos.array[ix + 2] = bz * n;
+      if (!dragging) {
+        velY += (0.0035 - velY) * 0.02;   // retour progressif à la vitesse de croisière
+        velX *= 0.95;
       }
-      pos.needsUpdate = true;
+      rotY += velY; rotX = Math.max(-1, Math.min(1, rotX + velX));
+      cb.clearRect(0, 0, size, size); cf.clearRect(0, 0, size, size);
 
-      core.rotation.y = t * 0.15 + scrollRatio * Math.PI * 2;
-      core.rotation.x = t * 0.08;
-      corePoints.rotation.copy(core.rotation);
-      ring1.rotation.z = t * 0.2;
-      ring2.rotation.z = -t * 0.15;
+      const proj = nodes.map(project);
 
-      satellites.forEach((s) => {
-        const d = s.userData;
-        const a = t * d.speed + d.phase;
-        s.position.set(Math.cos(a) * d.r, Math.sin(a) * d.r * Math.sin(d.tilt) , Math.sin(a) * d.r * Math.cos(d.tilt));
-        s.rotation.x = s.rotation.y = t;
+      // Halo + cercle de l'orbite
+      const g = cb.createRadialGradient(size / 2, size / 2, size * 0.1, size / 2, size / 2, size * 0.5);
+      g.addColorStop(0, "rgba(34,197,94,.10)"); g.addColorStop(1, "rgba(34,197,94,0)");
+      cb.fillStyle = g; cb.fillRect(0, 0, size, size);
+      cb.beginPath(); cb.arc(size / 2, size / 2, size * 0.4, 0, Math.PI * 2);
+      cb.strokeStyle = "rgba(156,163,175,.12)"; cb.lineWidth = 1; cb.stroke();
+
+      // Liens
+      links.forEach(([i, j]) => {
+        const a = proj[i], b = proj[j];
+        const depth = ((a.z + b.z) / 2 + 1) / 2;
+        const midOver = Math.hypot((a.sx + b.sx) / 2 - size / 2, (a.sy + b.sy) / 2 - size / 2) < size * 0.25;
+        const ctx = depth > 0.5 && !midOver ? cf : cb;
+        ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy);
+        ctx.strokeStyle = `rgba(34,197,94,${0.05 + depth * 0.25})`; ctx.lineWidth = 1; ctx.stroke();
       });
 
-      // Parallaxe caméra
-      group.rotation.x += (mouse.y * 0.3 - group.rotation.x) * 0.04;
-      group.rotation.y += (mouse.x * 0.4 - group.rotation.y) * 0.04;
-      stars.rotation.y = t * 0.01 + scrollRatio * 0.6;
-      camera.position.z = 14 + scrollRatio * 6;
+      // Noeuds, du plus loin au plus proche
+      proj.map((p, i) => ({ p, node: nodes[i] }))
+        .sort((a, b) => a.p.z - b.p.z)
+        .forEach(({ p, node }) => drawNode(p.z >= 0 ? cf : cb, node, p));
 
-      renderer.render(scene, camera);
       if (!reduceMotion) requestAnimationFrame(frame);
     }
+    // Redessiner quand les logos arrivent (utile en mouvement réduit)
+    nodes.forEach((nd) => nd.img && nd.img.addEventListener("load", () => reduceMotion && frame()));
     frame();
   }
 
@@ -170,12 +173,12 @@
     fr: {
       title: "Ilyasse BEN TALEB — Ingénieur logiciel & IA | Hyperdoc",
       description: "Hyperdoc d'Ilyasse BEN TALEB, élève ingénieur en Génie Logiciel et Systèmes Informatiques Distribués à l'ENSET Mohammedia. Java, Spring Boot, Angular, IA (RAG, LLM), microservices. À la recherche d'un PFE.",
-      typed: ["Spring Boot · microservices", "IA générative · RAG · agents", "Angular · Next.js · Docker", "À la recherche d'un PFE 🚀"],
+      typed: ["Développeur full stack Java / Angular", "IA générative · RAG · agents", "Microservices · Docker · AWS", "À la recherche d'un PFE"],
     },
     en: {
       title: "Ilyasse BEN TALEB — Software & AI Engineer | Hyperdoc",
       description: "Hyperdoc of Ilyasse BEN TALEB, Software Engineering & Distributed Systems student at ENSET Mohammedia. Java, Spring Boot, Angular, AI (RAG, LLM), microservices. Looking for a final-year internship.",
-      typed: ["Spring Boot · microservices", "Generative AI · RAG · agents", "Angular · Next.js · Docker", "Looking for a final-year internship 🚀"],
+      typed: ["Full-stack developer, Java / Angular", "Generative AI · RAG · agents", "Microservices · Docker · AWS", "Looking for a final-year internship"],
     },
   };
 
@@ -554,7 +557,7 @@ PROFIL :${PROFILE}`;
     initLang();
     initVideos();
     initChat();
-    initScene();
+    initTechSphere();
     initTilt();
     initTyped();
     initTabs();
