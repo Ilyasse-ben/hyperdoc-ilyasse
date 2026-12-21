@@ -19,13 +19,13 @@
   <meta property="og:title" content="Ilyasse BEN TALEB — Ingénieur logiciel & IA">
   <meta property="og:description" content="Java, Spring Boot, Angular, IA générative et microservices. Découvrez mes expériences, projets, vidéos et certifications.">
   <meta property="og:url" content="https://ilyasse-ben.github.io/hyperdoc-ilyasse/">
-  <meta property="og:image" content="https://avatars.githubusercontent.com/u/219474261?v=4">
+  <meta property="og:image" content="https://ilyasse-ben.github.io/hyperdoc-ilyasse/images/photo.jpg">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Ilyasse BEN TALEB — Ingénieur logiciel & IA">
   <meta name="twitter:description" content="Java, Spring Boot, Angular, IA générative et microservices.">
-  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/219474261?v=4">
+  <meta name="twitter:image" content="https://ilyasse-ben.github.io/hyperdoc-ilyasse/images/photo.jpg">
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f0f0f'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='%2322c55e' font-family='monospace' font-weight='700'>IB</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,7 @@
     "name": "Ilyasse BEN TALEB",
     "jobTitle": "Élève ingénieur en Génie Logiciel et Systèmes Informatiques Distribués",
     "url": "https://ilyasse-ben.github.io/hyperdoc-ilyasse/",
-    "image": "https://avatars.githubusercontent.com/u/219474261?v=4",
+    "image": "https://ilyasse-ben.github.io/hyperdoc-ilyasse/images/photo.jpg",
     "email": "mailto:ilyassebentaleb7@gmail.com",
     "address": { "@type": "PostalAddress", "addressLocality": "Mohammedia", "addressCountry": "MA" },
     "alumniOf": [
@@ -63,23 +63,20 @@
     <span class="fr">Aller au contenu</span><span class="en">Skip to content</span>
   </a>
 
-  <!-- Scène 3D (Three.js) -->
-  <canvas id="scene3d" aria-hidden="true"></canvas>
-
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Accueil">
+    <a class="brand" href="#about" aria-label="Accueil">
       <span class="brand-mark">IB</span><span class="brand-path">~/ilyasse/hyperdoc</span>
     </a>
     <nav class="nav" aria-label="Navigation principale">
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
       <ul id="nav-links">
-        <li><a href="#videos"><span class="fr">Vidéos</span><span class="en">Videos</span></a></li>
-        <li><a href="#about"><span class="fr">Profil</span><span class="en">About</span></a></li>
+        <li><a href="#about"><span class="fr">À propos</span><span class="en">About</span></a></li>
+        <li><a href="#skills"><span class="fr">Compétences</span><span class="en">Skills</span></a></li>
+        <li><a href="#education"><span class="fr">Formation</span><span class="en">Education</span></a></li>
         <li><a href="#experience"><span class="fr">Expériences</span><span class="en">Experience</span></a></li>
         <li><a href="#projects"><span class="fr">Projets</span><span class="en">Projects</span></a></li>
-        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#videos"><span class="fr">Vidéos</span><span class="en">Videos</span></a></li>
         <li><a href="#associative"><span class="fr">Associatif</span><span class="en">Community</span></a></li>
-        <li><a href="#freetime"><span class="fr">Temps libre</span><span class="en">Free time</span></a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -90,96 +87,172 @@
   </header>
 
   <main id="main">
-    <!-- ================= HERO ================= -->
-    <section id="top" class="hero">
-      <p class="hero-kicker">&gt; hello_world<span class="fr"> — bienvenue sur mon hyperdoc</span><span class="en"> — welcome to my hyperdoc</span></p>
-      <h1>Ilyasse <span class="grad">BEN TALEB</span></h1>
-      <p class="hero-sub">
-        <span class="fr">Élève ingénieur en Génie Logiciel &amp; Systèmes Informatiques Distribués à l'ENSET Mohammedia. Je construis des applications web robustes et j'y intègre de l'IA utile.</span>
-        <span class="en">Software Engineering &amp; Distributed Systems student at ENSET Mohammedia. I build robust web applications and bring useful AI into them.</span>
-        <br><span class="typed" id="typed" aria-live="polite"></span>
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="#videos">▶ <span class="fr">Voir mes vidéos</span><span class="en">Watch my videos</span></a>
-        <a class="btn" href="#projects"><span class="fr">Mes projets</span><span class="en">My projects</span></a>
-        <a class="btn" href="#contact"><span class="fr">Me contacter</span><span class="en">Contact me</span></a>
-      </div>
-      <div class="stats">
-        <div class="stat"><strong>3</strong><span class="fr">stages en informatique</span><span class="en">software internships</span></div>
-        <div class="stat"><strong>45+</strong><span class="fr">dépôts GitHub publics</span><span class="en">public GitHub repos</span></div>
-        <div class="stat"><strong>3</strong><span class="fr">certifications</span><span class="en">certifications</span></div>
-        <div class="stat"><strong>3</strong><span class="fr">langues parlées</span><span class="en">spoken languages</span></div>
-      </div>
-      <p class="scroll-hint">↓ scroll</p>
-    </section>
-
-    <!-- ================= VIDÉOS ================= -->
-    <section id="videos" class="reveal">
-      <div class="section-head"><span class="section-num">01</span><h2>▶ <span class="fr">Vidéos</span><span class="en">Videos</span></h2></div>
-      <p class="lead"><span class="fr">Trois vidéos courtes : qui je suis, une idée que je défends, et une visite guidée de cet hyperdoc.</span><span class="en">Three short videos: who I am, an idea I stand for, and a guided tour of this hyperdoc.</span></p>
-      <div class="video-tabs" role="tablist" aria-label="Vidéos">
-        <button role="tab" data-video="0" aria-selected="true"><span class="fr">CV vidéo</span><span class="en">Video resume</span><small>01 · 1 min</small></button>
-        <button role="tab" data-video="1" aria-selected="false"><span class="fr">Pitch</span><span class="en">Pitch</span><small>02 · 3 min</small></button>
-        <button role="tab" data-video="2" aria-selected="false"><span class="fr">Visite de l'hyperdoc</span><span class="en">Hyperdoc tour</span><small>03 · 1 min</small></button>
-      </div>
-      <div class="video-stage">
-        <div class="video-frame" id="video-frame"></div>
-        <div class="card video-info" id="video-info" aria-live="polite"></div>
-      </div>
-      <div class="video-nav">
-        <button class="btn" id="video-prev">← <span class="fr">Précédente</span><span class="en">Prev</span></button>
-        <button class="btn" id="video-next"><span class="fr">Suivante</span><span class="en">Next</span> →</button>
-      </div>
-      <p class="kbd"><span class="fr">Raccourcis :</span><span class="en">Shortcuts:</span> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> · <kbd>←</kbd> <kbd>→</kbd></p>
-    </section>
-
-    <!-- ================= PROFIL ================= -->
-    <section id="about" class="reveal">
-      <div class="section-head"><span class="section-num">02</span><h2><span class="fr">Profil</span><span class="en">About me</span></h2></div>
-      <div class="about-grid">
-        <div class="avatar-3d" data-tilt>
-          <img src="https://avatars.githubusercontent.com/u/219474261?v=4" alt="Photo d'Ilyasse BEN TALEB" width="260" height="260" loading="lazy">
-        </div>
-        <div>
-          <p class="lead">
-            <span class="fr">Je recherche un <strong>stage de fin d'études (PFE)</strong> en développement web et ingénierie logicielle. J'ai déjà conçu, en stage, une application de rapprochement bancaire (SYPEX) et une application de gestion pédagogique (ESFPP). J'aime les architectures propres, les microservices et l'IA appliquée aux vrais besoins.</span>
-            <span class="en">I am looking for a <strong>final-year internship (PFE)</strong> in web development and software engineering. During my internships I built a bank reconciliation application (SYPEX) and an academic management application (ESFPP). I enjoy clean architectures, microservices and AI applied to real needs.</span>
+    <!-- ================= À PROPOS (ouverture) ================= -->
+    <section id="about" class="hero">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="hero-kicker"><span class="status-dot"></span><span class="fr">Disponible pour un stage PFE</span><span class="en">Available for a final-year internship</span></p>
+          <h1>Ilyasse <span class="grad">BEN TALEB</span></h1>
+          <p class="hero-role"><span class="fr">Élève ingénieur · Génie Logiciel &amp; Systèmes Distribués</span><span class="en">Engineering student · Software &amp; Distributed Systems</span></p>
+          <p class="typed-line">&gt; <span class="typed" id="typed" aria-live="polite"></span></p>
+          <p class="hero-sub">
+            <span class="fr">Je conçois des applications web fiables, du backend Java/Spring jusqu'à l'interface Angular ou React, et j'y intègre de l'IA quand elle apporte une vraie valeur (RAG, agents, LLM). En stage, j'ai livré une application de rapprochement bancaire chez SYPEX et une application de gestion pédagogique chez ESFPP.</span>
+            <span class="en">I build reliable web applications, from Java/Spring backends to Angular or React front ends, and I add AI where it brings real value (RAG, agents, LLMs). During internships I delivered a bank reconciliation app at SYPEX and an academic management app at ESFPP.</span>
           </p>
-          <div class="skills-cols">
-            <div class="card">
-              <h3><span class="fr">Top 3 compétences techniques</span><span class="en">Top 3 hard skills</span></h3>
-              <ol>
-                <li><strong>Backend Java / Spring</strong> — <span class="fr">Spring Boot, Security, Data, microservices, Keycloak.</span><span class="en">Spring Boot, Security, Data, microservices, Keycloak.</span></li>
-                <li><strong><span class="fr">IA générative appliquée</span><span class="en">Applied generative AI</span></strong> — <span class="fr">RAG, LLM (OpenAI, LLaMA 3), agents, prompt engineering.</span><span class="en">RAG, LLMs (OpenAI, LLaMA 3), agents, prompt engineering.</span></li>
-                <li><strong>Full stack &amp; DevOps</strong> — <span class="fr">Angular, React/Next.js, Docker, CI/CD, AWS.</span><span class="en">Angular, React/Next.js, Docker, CI/CD, AWS.</span></li>
-              </ol>
-            </div>
-            <div class="card">
-              <h3><span class="fr">Top 3 savoir-être</span><span class="en">Top 3 soft skills</span></h3>
-              <ol>
-                <li><strong>Leadership</strong> — <span class="fr">président de club, project manager associatif.</span><span class="en">club president, student project manager.</span></li>
-                <li><strong><span class="fr">Pédagogie</span><span class="en">Teaching</span></strong> — <span class="fr">10 mois à enseigner les mathématiques.</span><span class="en">10 months teaching mathematics.</span></li>
-                <li><strong><span class="fr">Adaptabilité</span><span class="en">Adaptability</span></strong> — <span class="fr">3 stages, 3 équipes, 3 stacks différentes.</span><span class="en">3 internships, 3 teams, 3 different stacks.</span></li>
-              </ol>
-            </div>
+          <div class="cta">
+            <a class="btn primary" href="#projects"><span class="fr">Voir mes projets</span><span class="en">See my projects</span></a>
+            <a class="btn" href="#videos">▶ <span class="fr">Mes vidéos</span><span class="en">My videos</span></a>
+            <a class="btn" href="#contact"><span class="fr">Me contacter</span><span class="en">Contact me</span></a>
           </div>
-
-          <div class="stack-list">
-            <div><b><span class="fr">Langages</span><span class="en">Languages</span></b>Java, JavaScript, TypeScript, Python, SQL</div>
-            <div><b>Web</b>Spring Boot, Angular, React, Next.js, Express</div>
-            <div><b>IA &amp; Data</b>LLM, RAG, Prompt engineering, Fine-tuning, Power BI</div>
-            <div><b><span class="fr">Bases de données</span><span class="en">Databases</span></b>PostgreSQL, MySQL, Oracle, MongoDB, Redis, SQLite</div>
-            <div><b>DevOps</b>Git, Docker, CI/CD, AWS, Linux, Maven, Keycloak</div>
-            <div><b>Architecture</b>Microservices, REST, MVC, CQRS, UML</div>
-          </div>
-
-          <ul class="edu">
-            <li><span><strong><span class="fr">Cycle d'ingénieur — Génie Logiciel et Systèmes Informatiques Distribués</span><span class="en">Engineering degree — Software Engineering &amp; Distributed Systems</span></strong> · ENSET Mohammedia</span><span class="meta">2024 – 2027</span></li>
-            <li><span><strong><span class="fr">Licence en Génie Logiciel</span><span class="en">Bachelor's in Software Engineering</span></strong> · FST Errachidia</span><span class="meta">2021 – 2024</span></li>
-            <li><span><strong><span class="fr">Baccalauréat Sciences expérimentales (PC)</span><span class="en">High-school diploma, Experimental Sciences (Physics-Chemistry)</span></strong> · Lycée Moulay Baamrane, Kelaat M'Gouna</span><span class="meta">2021</span></li>
+          <ul class="facts">
+            <li>📍 Mohammedia, <span class="fr">Maroc</span><span class="en">Morocco</span></li>
+            <li>🎓 ENSET Mohammedia · 2024 – 2027</li>
+            <li>💼 <span class="fr">3 stages en ingénierie logicielle</span><span class="en">3 software engineering internships</span></li>
+            <li>🗣️ <span class="fr">Arabe · Français · Anglais</span><span class="en">Arabic · French · English</span></li>
           </ul>
         </div>
+        <div class="hero-visual" id="hero-visual">
+          <canvas id="sphere-back" aria-hidden="true"></canvas>
+          <div class="photo-ring">
+            <img src="images/photo.jpg" alt="Photo d'Ilyasse BEN TALEB" width="640" height="853" fetchpriority="high">
+          </div>
+          <canvas id="sphere-front" aria-hidden="true"></canvas>
+          <p class="visual-hint"><span class="fr">Glissez pour faire tourner ma stack</span><span class="en">Drag to spin my stack</span></p>
+        </div>
       </div>
+    </section>
+
+    <!-- ================= COMPÉTENCES ================= -->
+    <section id="skills" class="reveal">
+      <div class="section-head"><span class="section-num">01</span><h2><span class="fr">Compétences</span><span class="en">Skills</span></h2></div>
+      <div class="skill-grid">
+        <article class="card skill-card">
+          <h3><span class="sk-ico">⚙️</span>Backend</h3>
+          <ul class="chips">
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" loading="lazy">Java</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/spring/spring-original.svg" alt="" loading="lazy">Spring Boot</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="" loading="lazy">FastAPI</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" loading="lazy">Node / Express</li>
+          </ul>
+          <p class="sk-note"><span class="fr">Spring Security, Data JPA, API REST, JWT</span><span class="en">Spring Security, Data JPA, REST APIs, JWT</span></p>
+        </article>
+        <article class="card skill-card">
+          <h3><span class="sk-ico">🖥️</span>Frontend &amp; Mobile</h3>
+          <ul class="chips">
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/angular/angular-original.svg" alt="" loading="lazy">Angular</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" loading="lazy">React</li>
+            <li><img class="invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="" loading="lazy">Next.js</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="" loading="lazy">TypeScript</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/flutter/flutter-original.svg" alt="" loading="lazy">Flutter</li>
+          </ul>
+        </article>
+        <article class="card skill-card">
+          <h3><span class="sk-ico">🧠</span><span class="fr">IA &amp; Data</span><span class="en">AI &amp; Data</span></h3>
+          <ul class="chips">
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy">Python</li>
+            <li><span class="txt-ico">LLM</span>LLM · RAG</li>
+            <li><span class="txt-ico">AG</span><span class="fr">Agents IA</span><span class="en">AI agents</span></li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/opencv/opencv-original.svg" alt="" loading="lazy">OpenCV</li>
+            <li><span class="txt-ico">BI</span>Power BI</li>
+          </ul>
+          <p class="sk-note">OpenAI API, LLaMA 3, Ollama, prompt engineering, fine-tuning</p>
+        </article>
+        <article class="card skill-card">
+          <h3><span class="sk-ico">🗄️</span><span class="fr">Bases de données</span><span class="en">Databases</span></h3>
+          <ul class="chips">
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" loading="lazy">MySQL</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/oracle/oracle-original.svg" alt="" loading="lazy">Oracle</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mongodb/mongodb-original.svg" alt="" loading="lazy">MongoDB</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/redis/redis-original.svg" alt="" loading="lazy">Redis</li>
+          </ul>
+        </article>
+        <article class="card skill-card">
+          <h3><span class="sk-ico">☁️</span>DevOps &amp; Cloud</h3>
+          <ul class="chips">
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" loading="lazy">Docker</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/githubactions/githubactions-original.svg" alt="" loading="lazy">CI/CD</li>
+            <li><img class="invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="" loading="lazy">AWS</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" loading="lazy">Git</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="" loading="lazy">Linux</li>
+          </ul>
+          <p class="sk-note">Maven, Keycloak (OAuth2 / OIDC)</p>
+        </article>
+        <article class="card skill-card">
+          <h3><span class="sk-ico">🧩</span>Architecture</h3>
+          <ul class="chips">
+            <li><span class="txt-ico">μS</span>Microservices</li>
+            <li><span class="txt-ico">API</span>REST</li>
+            <li><span class="txt-ico">CQ</span>CQRS · Event Sourcing</li>
+            <li><span class="txt-ico">DP</span>Design patterns</li>
+            <li><span class="txt-ico">UML</span>UML · MVC</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="soft-row">
+        <article class="card soft">
+          <span class="soft-ico">🧭</span>
+          <div><h3>Leadership</h3><p><span class="fr">Président de club puis project manager : j'organise, je délègue et je fais avancer une équipe.</span><span class="en">Club president then project manager: I organise, delegate and move a team forward.</span></p></div>
+        </article>
+        <article class="card soft">
+          <span class="soft-ico">🎓</span>
+          <div><h3><span class="fr">Pédagogie</span><span class="en">Teaching</span></h3><p><span class="fr">10 mois à enseigner les maths : j'explique simplement des sujets complexes.</span><span class="en">10 months teaching maths: I explain complex topics simply.</span></p></div>
+        </article>
+        <article class="card soft">
+          <span class="soft-ico">🔄</span>
+          <div><h3><span class="fr">Adaptabilité</span><span class="en">Adaptability</span></h3><p><span class="fr">3 stages, 3 équipes, 3 stacks : je m'intègre vite et je livre.</span><span class="en">3 internships, 3 teams, 3 stacks: I ramp up fast and deliver.</span></p></div>
+        </article>
+      </div>
+
+      <div class="card langs">
+        <h3><span class="fr">Langues</span><span class="en">Languages</span></h3>
+        <div class="lang-row"><span><span class="fr">Arabe</span><span class="en">Arabic</span></span><div class="bar"><i style="--w:100%"></i></div><em><span class="fr">Maternelle</span><span class="en">Native</span></em></div>
+        <div class="lang-row"><span><span class="fr">Français</span><span class="en">French</span></span><div class="bar"><i style="--w:85%"></i></div><em><span class="fr">Courant</span><span class="en">Fluent</span></em></div>
+        <div class="lang-row"><span><span class="fr">Anglais</span><span class="en">English</span></span><div class="bar"><i style="--w:80%"></i></div><em><span class="fr">Courant</span><span class="en">Fluent</span></em></div>
+      </div>
+    </section>
+
+    <!-- ================= FORMATION ================= -->
+    <section id="education" class="reveal">
+      <div class="section-head"><span class="section-num">02</span><h2><span class="fr">Formation</span><span class="en">Education</span></h2></div>
+      <ol class="edu-path">
+        <li class="edu-step current">
+          <div class="edu-year">2024 – 2027</div>
+          <article class="card edu-card">
+            <div class="edu-logo">ENSET</div>
+            <div>
+              <span class="pill"><span class="fr">En cours · 3e année</span><span class="en">In progress · 3rd year</span></span>
+              <h3><span class="fr">Cycle d'ingénieur — Génie Logiciel et Systèmes Informatiques Distribués (GLSID)</span><span class="en">Engineering degree — Software Engineering &amp; Distributed Systems (GLSID)</span></h3>
+              <p class="edu-school">ENSET Mohammedia · Université Hassan II de Casablanca</p>
+              <div class="tags"><span class="tag">Systèmes distribués</span><span class="tag">Microservices</span><span class="tag">JEE / Spring</span><span class="tag">Design patterns</span><span class="tag">Sécurité OAuth2</span><span class="tag">IA &amp; Deep Learning</span></div>
+            </div>
+          </article>
+        </li>
+        <li class="edu-step">
+          <div class="edu-year">2021 – 2024</div>
+          <article class="card edu-card">
+            <div class="edu-logo">FST</div>
+            <div>
+              <span class="pill done"><span class="fr">Diplômé</span><span class="en">Graduated</span></span>
+              <h3><span class="fr">Licence en Génie Logiciel</span><span class="en">Bachelor's degree in Software Engineering</span></h3>
+              <p class="edu-school">FST Errachidia · Université Moulay Ismaïl</p>
+              <div class="tags"><span class="tag">Algorithmique</span><span class="tag">POO Java</span><span class="tag">Bases de données</span><span class="tag">Web</span></div>
+            </div>
+          </article>
+        </li>
+        <li class="edu-step">
+          <div class="edu-year">2021</div>
+          <article class="card edu-card">
+            <div class="edu-logo">BAC</div>
+            <div>
+              <span class="pill done"><span class="fr">Obtenu</span><span class="en">Obtained</span></span>
+              <h3><span class="fr">Baccalauréat Sciences expérimentales — option Physique-Chimie</span><span class="en">High-school diploma — Experimental Sciences, Physics-Chemistry</span></h3>
+              <p class="edu-school">Lycée Moulay Baamrane · Kelaat M'Gouna</p>
+            </div>
+          </article>
+        </li>
+      </ol>
     </section>
 
     <!-- ================= EXPÉRIENCES ================= -->
@@ -302,9 +375,29 @@
       <p class="meta" style="margin-top:18px"><span class="fr">Et plus de 45 dépôts sur</span><span class="en">And 45+ more repositories on</span> <a href="https://github.com/Ilyasse-ben" target="_blank" rel="noopener">github.com/Ilyasse-ben ↗</a></p>
     </section>
 
+    <!-- ================= VIDÉOS ================= -->
+    <section id="videos" class="reveal">
+      <div class="section-head"><span class="section-num">05</span><h2>▶ <span class="fr">Vidéos</span><span class="en">Videos</span></h2></div>
+      <p class="lead"><span class="fr">Trois vidéos courtes : qui je suis, une idée que je défends, et une visite guidée de cet hyperdoc.</span><span class="en">Three short videos: who I am, an idea I stand for, and a guided tour of this hyperdoc.</span></p>
+      <div class="video-tabs" role="tablist" aria-label="Vidéos">
+        <button role="tab" data-video="0" aria-selected="true"><span class="fr">CV vidéo</span><span class="en">Video resume</span><small>01 · 1 min</small></button>
+        <button role="tab" data-video="1" aria-selected="false"><span class="fr">Pitch</span><span class="en">Pitch</span><small>02 · 3 min</small></button>
+        <button role="tab" data-video="2" aria-selected="false"><span class="fr">Visite de l'hyperdoc</span><span class="en">Hyperdoc tour</span><small>03 · 1 min</small></button>
+      </div>
+      <div class="video-stage">
+        <div class="video-frame" id="video-frame"></div>
+        <div class="card video-info" id="video-info" aria-live="polite"></div>
+      </div>
+      <div class="video-nav">
+        <button class="btn" id="video-prev">← <span class="fr">Précédente</span><span class="en">Prev</span></button>
+        <button class="btn" id="video-next"><span class="fr">Suivante</span><span class="en">Next</span> →</button>
+      </div>
+      <p class="kbd"><span class="fr">Raccourcis :</span><span class="en">Shortcuts:</span> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> · <kbd>←</kbd> <kbd>→</kbd></p>
+    </section>
+
     <!-- ================= CERTIFICATIONS ================= -->
     <section id="certifications" class="reveal">
-      <div class="section-head"><span class="section-num">05</span><h2>Certifications</h2></div>
+      <div class="section-head"><span class="section-num">06</span><h2>Certifications</h2></div>
       <div class="grid grid-3">
         <div class="card cert" data-tilt><div class="c-logo">AWS</div><div><h3>AWS Academy Graduate — Cloud Foundations</h3><span class="meta">Amazon Web Services · 2026</span></div></div>
         <div class="card cert" data-tilt><div class="c-logo cisco">CSC</div><div><h3>Linux Essentials</h3><span class="meta">Cisco Networking Academy · 2025</span></div></div>
@@ -315,7 +408,7 @@
 
     <!-- ================= ASSOCIATIF ================= -->
     <section id="associative" class="reveal">
-      <div class="section-head"><span class="section-num">06</span><h2><span class="fr">Vie associative</span><span class="en">Community &amp; clubs</span></h2></div>
+      <div class="section-head"><span class="section-num">07</span><h2><span class="fr">Vie associative</span><span class="en">Community &amp; clubs</span></h2></div>
       <div class="grid grid-2">
         <article class="card" data-tilt>
           <div class="job-head"><div><h3>Project Manager</h3><span class="job-company">Club N7Geeks</span> · ENSET Mohammedia</div><span class="meta">2024 – <span class="fr">aujourd'hui</span><span class="en">today</span></span></div>
@@ -336,7 +429,7 @@
 
     <!-- ================= TEMPS LIBRE ================= -->
     <section id="freetime" class="reveal">
-      <div class="section-head"><span class="section-num">07</span><h2><span class="fr">Mon temps libre</span><span class="en">My free time</span></h2></div>
+      <div class="section-head"><span class="section-num">08</span><h2><span class="fr">Mon temps libre</span><span class="en">My free time</span></h2></div>
       <div class="grid grid-3">
         <article class="card hobby" data-tilt><div class="h-icon">🎬</div><h3><span class="fr">Montage vidéo</span><span class="en">Video editing</span></h3>
           <p><span class="fr">Montage sur Kdenlive et création de reels/shorts animés par le code (Remotion) : sous-titres, motion design, cartes animées.</span><span class="en">Editing with Kdenlive and code-driven reels/shorts (Remotion): subtitles, motion design, animated cards.</span></p></article>
@@ -355,7 +448,7 @@
 
     <!-- ================= CONTACT ================= -->
     <section id="contact" class="reveal">
-      <div class="section-head"><span class="section-num">08</span><h2>Contact</h2></div>
+      <div class="section-head"><span class="section-num">09</span><h2>Contact</h2></div>
       <div class="card contact-card">
         <h3><span class="fr">Vous cherchez un stagiaire PFE motivé ?</span><span class="en">Looking for a motivated final-year intern?</span></h3>
         <p><span class="fr">Donnez-moi un problème concret : je le transforme en application fiable, avec l'IA quand elle apporte vraiment quelque chose. Parlons-en.</span><span class="en">Give me a real problem: I'll turn it into a reliable application, with AI where it truly adds value. Let's talk.</span></p>
@@ -392,7 +485,6 @@
 
   <!-- Configuration locale facultative (non versionnée) : window.HYPERDOC_CONFIG = { groqKey, endpoint } -->
   <script src="config.js" onerror="void 0"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
