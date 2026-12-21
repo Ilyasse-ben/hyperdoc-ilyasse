@@ -479,6 +479,7 @@ Compétences : Java, JavaScript, TypeScript, Python, SQL ; Spring Boot, Angular,
 Certifications : AWS Academy Graduate - Cloud Foundations (2026) ; Linux Essentials, Cisco (2025) ; Python Essentials 1, Cisco (2024).
 Langues : arabe (maternelle), français (courant), anglais (courant).
 Vie associative : Project Manager du club N7Geeks (ENSET) ; Président du club Creativity & Excellence (FST Errachidia).
+CV : téléchargeable en PDF (bouton « Télécharger mon CV » en haut de page, section CV, ou commande « cv » dans le terminal du site).
 Temps libre : montage vidéo (Kdenlive, Remotion), design, auto-formation en IA, problem solving, football, échecs.`;
 
   const SYSTEM_PROMPT = `Tu es l'assistant de l'hyperdoc d'Ilyasse BEN TALEB. Tu réponds aux visiteurs (recruteurs, professeurs) uniquement à propos d'Ilyasse, à partir du profil ci-dessous.
@@ -494,6 +495,7 @@ PROFIL :${PROFILE}`;
     { k: ["école", "school", "formation", "education", "enset", "fst", "diplôme", "degree"], fr: "Il est en 3e année du cycle d'ingénieur GLSID à l'ENSET Mohammedia (2024-2027), après une Licence en Génie Logiciel à la FST Errachidia.", en: "He is in the 3rd year of the Software Engineering & Distributed Systems engineering degree at ENSET Mohammedia (2024-2027), after a Bachelor's in Software Engineering at FST Errachidia." },
     { k: ["club", "associ", "n7geeks", "leader", "président", "president"], fr: "Il est Project Manager du club N7Geeks (ENSET) et a présidé le club Creativity & Excellence à la FST Errachidia.", en: "He is Project Manager of the N7Geeks club (ENSET) and was president of the Creativity & Excellence club at FST Errachidia." },
     { k: ["loisir", "hobby", "libre", "free", "montage", "design", "foot", "échec", "chess"], fr: "Dans son temps libre : montage vidéo (Kdenlive, Remotion), design, veille IA, problem solving, football et échecs.", en: "In his free time: video editing (Kdenlive, Remotion), design, AI self-learning, problem solving, football and chess." },
+    { k: ["cv", "resume", "curriculum", "télécharg", "download"], fr: "Vous pouvez télécharger son CV en PDF avec le bouton « Télécharger mon CV » en haut de page, dans la section CV, ou en tapant « cv » dans le terminal.", en: "You can download his resume as a PDF with the \"Download my resume\" button at the top, in the Resume section, or by typing \"cv\" in the terminal." },
     { k: ["contact", "email", "mail", "joindre", "reach", "linkedin"], fr: "Écrivez-lui à ilyassebentaleb7@gmail.com ou sur LinkedIn : linkedin.com/in/ilyasse-ben-taleb-a63587373.", en: "Email him at ilyassebentaleb7@gmail.com or on LinkedIn: linkedin.com/in/ilyasse-ben-taleb-a63587373." },
     { k: ["langue", "language", "anglais", "english", "français", "french", "arabe", "arabic"], fr: "Il parle arabe (langue maternelle), français et anglais (courant).", en: "He speaks Arabic (native), French and English (fluent)." },
   ];
@@ -932,8 +934,8 @@ PROFIL :${PROFILE}`;
     const k = (x) => `<span class="k">${x}</span>`;
     const m = (x) => `<span class="m">${x}</span>`;
     const link = (href, txt) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
-    const FILES = ["about.md", "stack.json", "experience.log", "projects.md", "contact.txt"];
-    const SECTIONS = ["about", "terminal", "skills", "education", "journey", "experience", "projects", "architecture", "github", "videos", "certifications", "associative", "freetime", "contact"];
+    const FILES = ["about.md", "stack.json", "experience.log", "projects.md", "contact.txt", "cv.pdf"];
+    const SECTIONS = ["cv", "about", "terminal", "skills", "education", "journey", "experience", "projects", "architecture", "github", "videos", "certifications", "associative", "freetime", "contact"];
     const history = [];
     let hIdx = 0;
 
@@ -941,7 +943,7 @@ PROFIL :${PROFILE}`;
       help: () => t("Commandes disponibles :", "Available commands:") + "\n" + [
         ["whoami", t("qui suis-je", "who am I")], ["about", t("ma présentation", "about me")], ["skills", t("mes compétences", "my skills")],
         ["education", t("ma formation", "my education")], ["experience", t("mes expériences", "my experience")], ["projects", t("mes projets", "my projects")],
-        ["certs", "certifications"], ["contact", t("me contacter", "contact me")], ["neofetch", t("résumé façon Linux", "Linux-style summary")],
+        ["certs", "certifications"], ["cv", t("télécharger mon CV (PDF)", "download my resume (PDF)")], ["contact", t("me contacter", "contact me")], ["neofetch", t("résumé façon Linux", "Linux-style summary")],
         ["goto <section>", t("aller à une section", "jump to a section")], ["lang fr|en", t("changer de langue", "switch language")],
         ["intro", t("rejouer l'intro", "replay the intro")], ["ls · cat <fichier>", t("lire un fichier", "read a file")],
         ["history · clear", t("historique, effacer", "history, clear")], ["sudo hire-me", "😉"],
@@ -979,6 +981,12 @@ PROFIL :${PROFILE}`;
         ["smart-expense", t("app mobile de dépenses (Flutter)", "expense mobile app (Flutter)"), "Application-Mobile-gestion-depenses"],
       ].map(([n, d, r]) => `${k(n.padEnd(14))} ${d}  ${link("https://github.com/Ilyasse-ben/" + r, "↗")}`).join("\n"),
       certs: () => "AWS Academy Graduate — Cloud Foundations  <span class=\"s\">2026</span>\nLinux Essentials (Cisco)                  <span class=\"s\">2025</span>\nPython Essentials 1 (Cisco)               <span class=\"s\">2024</span>",
+      cv: () => {
+        const a = document.createElement("a");
+        a.href = "cv/Ilyasse_BEN_TALEB_CV.pdf"; a.download = "Ilyasse_BEN_TALEB_CV.pdf";
+        document.body.appendChild(a); a.click(); a.remove();
+        return `<span class="ok">⬇</span> ${t("Téléchargement de", "Downloading")} ${link("cv/Ilyasse_BEN_TALEB_CV.pdf", "Ilyasse_BEN_TALEB_CV.pdf")} (PDF, 1 page)`;
+      },
       contact: () => `email    ${link("mailto:ilyassebentaleb7@gmail.com", "ilyassebentaleb7@gmail.com")}\nlinkedin ${link("https://www.linkedin.com/in/ilyasse-ben-taleb-a63587373/", "linkedin.com/in/ilyasse-ben-taleb")}\ngithub   ${link("https://github.com/Ilyasse-ben", "github.com/Ilyasse-ben")}`,
       neofetch: () => {
         const art = ["   ██╗██████╗ ", "   ██║██╔══██╗", "   ██║██████╔╝", "   ██║██╔══██╗", "   ██║██████╔╝", "   ╚═╝╚═════╝ "];
@@ -992,7 +1000,7 @@ PROFIL :${PROFILE}`;
       },
       ls: () => FILES.map((f) => k(f)).join("  "),
       cat: (arg) => {
-        const map = { "about.md": "about", "stack.json": "skills", "experience.log": "experience", "projects.md": "projects", "contact.txt": "contact" };
+        const map = { "about.md": "about", "stack.json": "skills", "experience.log": "experience", "projects.md": "projects", "contact.txt": "contact", "cv.pdf": "cv" };
         if (!arg) return `<span class="err">cat: ${t("nom de fichier manquant", "missing file name")}</span>`;
         return map[arg] ? COMMANDS[map[arg]]() : `<span class="err">cat: ${esc(arg)}: ${t("fichier introuvable", "no such file")}</span>`;
       },
@@ -1063,7 +1071,7 @@ PROFIL :${PROFILE}`;
     });
     body.addEventListener("click", () => { if (!window.getSelection().toString()) input.focus(); });
 
-    ["help", "whoami", "skills", "projects", "experience", "neofetch", "sudo hire-me", "clear"].forEach((c) => {
+    ["help", "whoami", "skills", "projects", "experience", "cv", "neofetch", "sudo hire-me", "clear"].forEach((c) => {
       const b = document.createElement("button");
       b.type = "button"; b.textContent = c;
       b.addEventListener("click", () => { run(c); input.focus({ preventScroll: true }); });

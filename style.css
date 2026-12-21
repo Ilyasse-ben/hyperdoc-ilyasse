@@ -422,6 +422,21 @@ h3 { font-size: 1.15rem; }
 .hobby .h-icon { font-size: 1.8rem; }
 .hobby p { color: var(--muted); font-size: .93rem; margin-top: 6px; }
 
+/* ---------- CV ---------- */
+.cv-wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: start; }
+.cv-preview { padding: 8px; }
+.cv-preview object { width: 100%; aspect-ratio: 210 / 297; border-radius: 10px; background: #fff; display: block; }
+.cv-preview object p { padding: 20px; }
+.cv-side p { color: var(--muted); margin: 8px 0 18px; }
+.cv-side p.meta { margin-bottom: 10px; }
+.cv-actions { display: flex; flex-direction: column; gap: 10px; }
+.cv-actions .btn { justify-content: center; }
+.cv-help { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.cv-help summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.cv-help ol { margin-top: 10px; padding-left: 18px; color: var(--muted); font-size: .9rem; }
+.cv-help li { margin: 6px 0; }
+.cv-help code { font-family: var(--mono); color: var(--accent); }
+
 /* ---------- Contact ---------- */
 .contact-card { text-align: center; padding: 40px 22px; }
 .contact-card p { color: var(--muted); margin: 10px auto 22px; max-width: 56ch; }
@@ -479,7 +494,8 @@ footer { text-align: center; padding: 40px 16px 60px; color: var(--muted); font-
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .video-stage, .about-grid, .hero-grid, .arch-wrap, .gh-bottom { grid-template-columns: 1fr; }
+  .video-stage, .about-grid, .hero-grid, .arch-wrap, .gh-bottom, .cv-wrap { grid-template-columns: 1fr; }
+  .cv-preview { display: none; }
   .arch-board { overflow-x: auto; }
   #arch-svg { min-width: 680px; }
   .hero-visual { margin: 10px auto 0; max-width: 380px; order: -1; }
