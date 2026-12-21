@@ -387,7 +387,6 @@
     {
       src: "videos/hyperdoc-tour.mp4",
       poster: "videos/hyperdoc-tour-poster.jpg",
-      vertical: true,
       title: { fr: "Visite de l'hyperdoc (en anglais)", en: "Hyperdoc tour" },
       points: {
         fr: ["Accueil et présentation", "Le terminal interactif", "Compétences et parcours", "Expériences et projets", "Comment je conçois une application : l'architecture microservices", "L'activité GitHub en direct", "Les vidéos et le CV à télécharger", "L'assistant IA qui répond aux visiteurs"],
@@ -413,7 +412,6 @@
       const v = VIDEOS[index];
       tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === index)));
       frame.innerHTML = "";
-      frame.classList.toggle("vertical", !!v.vertical);
       const yt = v.src && youtubeId(v.src);
       if (yt) {
         const iframe = document.createElement("iframe");
