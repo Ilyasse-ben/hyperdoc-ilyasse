@@ -455,6 +455,8 @@ footer { text-align: center; padding: 40px 16px 60px; color: var(--muted); font-
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .video-stage, .about-grid, .hero-grid, .arch-wrap, .gh-bottom { grid-template-columns: 1fr; }
+  .arch-board { overflow-x: auto; }
+  #arch-svg { min-width: 680px; }
   .hero-visual { margin: 10px auto 0; max-width: 380px; order: -1; }
   .facts { grid-template-columns: 1fr; }
   .edu-path::before { left: 6px; }
