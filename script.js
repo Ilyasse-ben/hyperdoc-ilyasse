@@ -267,17 +267,18 @@
     document.querySelectorAll("[data-set-lang]").forEach((b) =>
       b.setAttribute("aria-pressed", String(b.dataset.setLang === lang))
     );
-    try { localStorage.setItem("lang", lang); } catch (e) { /* stockage indisponible */ }
     document.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
   }
 
   function initLang() {
-    const fromUrl = new URLSearchParams(location.search).get("lang");
-    let saved = null;
-    try { saved = localStorage.getItem("lang"); } catch (e) { /* ignore */ }
-    setLang(fromUrl || saved || "fr");
+    // La langue de départ est déjà choisie dans <head> (lien, choix enregistré ou navigateur)
+    setLang(currentLang());
     document.querySelectorAll("[data-set-lang]").forEach((b) =>
-      b.addEventListener("click", () => setLang(b.dataset.setLang))
+      b.addEventListener("click", () => {
+        setLang(b.dataset.setLang);
+        // Seul un clic du visiteur est mémorisé pour ses prochaines visites
+        try { localStorage.setItem("lang", b.dataset.setLang); } catch (e) { /* stockage indisponible */ }
+      })
     );
   }
 
@@ -1084,6 +1085,7 @@ PROFIL :${PROFILE}`;
       lang: (arg) => {
         if (arg !== "fr" && arg !== "en") return "usage: lang fr | lang en";
         setLang(arg);
+        try { localStorage.setItem("lang", arg); } catch (e) { /* stockage indisponible */ }
         return arg === "fr" ? "Langue : français ✔" : "Language: English ✔";
       },
       intro: () => { playIntro(); return t("Lecture de l'intro…", "Playing the intro…"); },

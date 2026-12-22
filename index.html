@@ -3,6 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* Langue, avant l'affichage : ?lang=… > choix fait sur le site > langue du navigateur
+       (première préférence française → FR, anglaise ou autre → EN) */
+    (function () {
+      var lang = new URLSearchParams(location.search).get("lang");
+      if (lang !== "fr" && lang !== "en") { try { lang = localStorage.getItem("lang"); } catch (e) { lang = null; } }
+      if (lang !== "fr" && lang !== "en") {
+        var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+        lang = "en";
+        for (var i = 0; i < prefs.length; i++) {
+          var p = String(prefs[i]).toLowerCase();
+          if (p.indexOf("fr") === 0) { lang = "fr"; break; }
+          if (p.indexOf("en") === 0) break;
+        }
+      }
+      document.documentElement.lang = lang;
+      document.documentElement.setAttribute("data-lang", lang);
+    })();
+  </script>
   <title>Ilyasse BEN TALEB — Ingénieur logiciel & IA | Hyperdoc</title>
   <meta name="description" content="Hyperdoc d'Ilyasse BEN TALEB, élève ingénieur en Génie Logiciel et Systèmes Informatiques Distribués à l'ENSET Mohammedia. Java, Spring Boot, Angular, IA (RAG, LLM), microservices. À la recherche d'un PFE.">
   <meta name="keywords" content="Ilyasse BEN TALEB, ingénieur logiciel, ENSET Mohammedia, Spring Boot, Angular, RAG, LLM, microservices, PFE, Maroc, développeur full stack">
